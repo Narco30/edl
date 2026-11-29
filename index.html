@@ -7,23 +7,24 @@
 <meta name="theme-color" content="#13202e">
 <title>États des lieux</title>
 <script>/* thème choisi sur cet appareil : sombre (défaut), clair ou auto */
-(function(){var t='dark';try{t=localStorage.getItem('edl-theme')||'dark';}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+(function(){var t='dark',s='m';try{t=localStorage.getItem('edl-theme')||'dark';s=localStorage.getItem('edl-size')||'m';}catch(e){}document.documentElement.dataset.theme=t;document.documentElement.dataset.size=s;})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <style>
+:root{font-size:17.5px}:root[data-size=s]{font-size:16px}:root[data-size=l]{font-size:19.5px}
 /* Thème sombre par défaut ; clair via Réglages (pratique en plein soleil) */
 :root{--bg:#0f1620;--card:#18222e;--field:#1f2b38;--soft:#223041;--line:#304052;--txt:#e8edf3;--mut:#9aa8b8;--pri:#3d7bd9;--head:#13202e;--ok:#3aa76d;--bad:#e0574f;--okbg:#1d3a2b;--oktx:#8fd6ae;--wbg:#3d3214;--wtx:#f0cf75;--r:12px;color-scheme:dark}
 :root[data-theme=light]{--bg:#f3f5f8;--card:#fff;--field:#fff;--soft:#f1f4f8;--line:#d9dee5;--txt:#1b2430;--mut:#5f6b7a;--pri:#1f4e8c;--head:#1f4e8c;--ok:#2e8b57;--bad:#c0392b;--okbg:#dff1e6;--oktx:#1f6b40;--wbg:#fdf0cf;--wtx:#7a5600;color-scheme:light}
 @media (prefers-color-scheme:light){:root[data-theme=auto]{--bg:#f3f5f8;--card:#fff;--field:#fff;--soft:#f1f4f8;--line:#d9dee5;--txt:#1b2430;--mut:#5f6b7a;--pri:#1f4e8c;--head:#1f4e8c;--ok:#2e8b57;--bad:#c0392b;--okbg:#dff1e6;--oktx:#1f6b40;--wbg:#fdf0cf;--wtx:#7a5600;color-scheme:light}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:1rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--head);color:#fff}
-header h1{flex:1;font-size:17px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header button{background:rgba(255,255,255,.16);border:0;color:#fff;font-size:20px;border-radius:10px;min-width:42px;height:40px}
+header h1{flex:1;font-size:1.0625rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:rgba(255,255,255,.16);border:0;color:#fff;font-size:1.25rem;border-radius:10px;min-width:42px;height:40px}
 main{max-width:680px;margin:0 auto;padding:12px 12px calc(60px + env(safe-area-inset-bottom))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:18px 2px 8px}
-label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:10px 0 4px}
+h2{font-size:0.8125rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:18px 2px 8px}
+label{display:block;font-size:0.8125rem;font-weight:600;color:var(--mut);margin:10px 0 4px}
 label.first,.card>label:first-child{margin-top:0}
 input,textarea,select{width:100%;font:inherit;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--txt)}
 input::placeholder,textarea::placeholder{color:var(--mut);opacity:.8}
@@ -32,23 +33,23 @@ textarea{min-height:46px;resize:vertical}
 .btn.primary{background:var(--pri);border-color:var(--pri);color:#fff}
 .btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
 .btn.danger{color:var(--bad);border-color:var(--bad)}
-.btn.small{display:inline-block;width:auto;padding:8px 12px;margin:8px 6px 0 0;font-size:14px}
+.btn.small{display:inline-block;width:auto;padding:8px 12px;margin:8px 6px 0 0;font-size:0.875rem}
 .row{display:flex;width:100%;align-items:center;gap:10px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:8px;font:inherit;color:inherit;text-align:left}
 .row .m{flex:1;min-width:0}
-.row small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.badge{font-size:12px;font-weight:700;padding:3px 8px;border-radius:20px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.row small{display:block;color:var(--mut);font-size:0.8125rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:0.75rem;font-weight:700;padding:3px 8px;border-radius:20px;background:var(--soft);color:var(--mut);white-space:nowrap}
 .badge.ok{background:var(--okbg);color:var(--oktx)}.badge.warn{background:var(--wbg);color:var(--wtx)}
-.hint{font-size:13.5px;color:var(--mut);margin:6px 0}
+.hint{font-size:0.8438rem;color:var(--mut);margin:6px 0}
 .info{background:var(--soft)}
-.warnbox{background:var(--wbg);color:var(--wtx);border:1px solid var(--wtx);border-radius:10px;padding:8px 10px;font-size:13.5px;margin-top:8px}
+.warnbox{background:var(--wbg);color:var(--wtx);border:1px solid var(--wtx);border-radius:10px;padding:8px 10px;font-size:0.8438rem;margin-top:8px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .el{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:var(--r);padding:8px 10px 10px;margin-bottom:10px}
 .el.done{border-left-color:var(--ok)}
 .elhead{display:flex;gap:6px;align-items:center}
 .elhead input{border:0;padding:4px 2px;font-weight:700;background:transparent}
-.x{background:none;border:0;color:var(--mut);font-size:22px;width:38px;height:38px;flex:none}
+.x{background:none;border:0;color:var(--mut);font-size:1.375rem;width:38px;height:38px;flex:none}
 .seg{display:flex;gap:5px;margin:6px 0}
-.seg button{flex:1;min-width:0;padding:11px 0;border:1px solid var(--line);border-radius:9px;background:var(--field);font:inherit;font-weight:700;font-size:14px;color:var(--mut)}
+.seg button{flex:1;min-width:0;padding:11px 0;border:1px solid var(--line);border-radius:9px;background:var(--field);font:inherit;font-weight:700;font-size:0.875rem;color:var(--mut)}
 .seg button.on{background:var(--pri);border-color:var(--pri);color:#fff}
 .seg button.on[data-v]{color:#fff}
 .seg button.on[data-v=TB]{background:#2e8b57;border-color:#2e8b57}
@@ -56,31 +57,36 @@ textarea{min-height:46px;resize:vertical}
 .seg button.on[data-v=M]{background:#d99a00;border-color:#d99a00}
 .seg button.on[data-v=MV]{background:#c0392b;border-color:#c0392b}
 .seg button.on[data-v=Absent]{background:#6c7a89;border-color:#6c7a89}
-.obs{display:flex;gap:6px;align-items:flex-start}
-.obs textarea,.obs input{flex:1}
-.mic{flex:none;width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--field);font-size:20px;padding:0}
-.mic.rec{background:var(--bad);border-color:var(--bad);animation:pulse 1s infinite}
+.obs{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+.obs textarea{flex:1 0 100%}
+.obs input{flex:1}
+.rem{min-height:68px;margin-bottom:0}
+.mic{flex:none;display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;border:0;background:#d93a30;color:#fff;padding:0}
+.mic.rec{box-shadow:0 0 0 5px rgba(217,58,48,.45);animation:pulse 1s infinite}
+.plus{flex:none;width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--txt);font-size:1.25rem;padding:0}
+details{margin-top:12px}summary{color:var(--mut);font-size:0.875rem;font-weight:600;padding:4px 0}details input{margin-top:6px}
+.meter .photos img{width:110px;height:110px}
 @keyframes pulse{50%{opacity:.55}}
 .photos{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .photos img{width:60px;height:60px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--soft)}
-.addph{display:flex;align-items:center;justify-content:center;width:60px;height:60px;border:1.5px dashed var(--mut);border-radius:8px;font-size:22px;margin:0;color:var(--mut);background:var(--field)}
+.addph{display:flex;align-items:center;justify-content:center;width:60px;height:60px;border:1.5px dashed var(--mut);border-radius:8px;font-size:1.375rem;margin:0;color:var(--mut);background:var(--field)}
 .addph input{display:none}
-.ref{font-size:13px;color:var(--mut);background:var(--soft);border-radius:8px;padding:5px 8px;margin:4px 0}
+.ref{font-size:0.8125rem;color:var(--mut);background:var(--soft);border-radius:8px;padding:5px 8px;margin:4px 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:var(--field);font:inherit;font-size:14px;color:var(--txt)}
+.chip{padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:var(--field);font:inherit;font-size:0.875rem;color:var(--txt)}
 canvas.sig{width:100%;height:170px;border:1px solid var(--line);border-radius:10px;background:#fff;touch-action:none;display:block;margin-top:6px}
 .prob{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-table.sum{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.sum{width:100%;border-collapse:collapse;font-size:0.875rem;margin-top:6px}
 table.sum td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
-#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1b2430;color:#fff;border:1px solid #445468;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center;z-index:60}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1b2430;color:#fff;border:1px solid #445468;padding:10px 16px;border-radius:10px;font-size:0.875rem;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center;z-index:60}
 #toast.on{opacity:1}
 #viewer{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:10px}
 #viewer img{max-width:100%;max-height:78vh}
-#viewer .cap{color:#fff;margin-top:8px;font-size:14px}
-.save{font-size:12px;color:var(--mut);text-align:right;min-height:16px}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--txt);font-size:14.5px}
+#viewer .cap{color:#fff;margin-top:8px;font-size:0.875rem}
+.save{font-size:0.75rem;color:var(--mut);text-align:right;min-height:16px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--txt);font-size:0.9062rem}
 .check input{width:22px;height:22px;flex:none;margin-top:2px}
-.hash{font-family:ui-monospace,Consolas,monospace;font-size:12px;word-break:break-all}
+.hash{font-family:ui-monospace,Consolas,monospace;font-size:0.75rem;word-break:break-all}
 /* Écran large ou presque carré (téléphone pliant déplié, tablette) : deux colonnes */
 @media (min-width:640px){
   main{max-width:980px;padding-left:18px;padding-right:18px}
@@ -103,19 +109,24 @@ table.sum td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APPV='1.0.0 (lot 1)';
+const APPV='1.1.0';
+const CHAUFFAGE='Électrique, individuel',EAU_CHAUDE='Ballon électrique, individuel';
+const ICON_MIC='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg>';
+const micBtn=()=>`<button class="mic" data-act="mic" aria-label="Dicter">${ICON_MIC}</button>`;
+/* Listes épurées, y compris celles chargées depuis le fichier des logements */
+function epure(els){const hasPl=els.includes('Plinthes');return els.filter(n=>n!=='Plinthes'&&n!=='Chauffage').map(n=>hasPl&&n==='Sol'?'Sol et plinthes':n==='Sèche-serviettes ou chauffage'?'Sèche-serviettes':n);}
 const ETATS=['TB','B','M','MV','Absent'];
 const CLES=["Porte du logement","Porte d'immeuble","Boîte aux lettres","Badge / bip","Autre"];
 const MODELES={
-  entree:{nom:'Entrée',el:["Porte d'entrée, serrure, poignée",'Sol','Plinthes','Murs','Plafond','Éclairage','Interrupteurs et prises','Interphone','Détecteur de fumée','Tableau électrique','Placard']},
-  sejour:{nom:'Séjour',el:['Porte','Sol','Plinthes','Murs','Plafond','Fenêtre(s) et vitrage','Volet(s)','Éclairage','Interrupteurs et prises','Chauffage']},
-  chambre:{nom:'Chambre',el:['Porte','Sol','Plinthes','Murs','Plafond','Fenêtre(s) et vitrage','Volet(s)','Éclairage','Interrupteurs et prises','Chauffage','Placard']},
-  cuisine:{nom:'Cuisine',el:['Porte','Sol','Plinthes','Murs','Plafond','Fenêtre(s) et vitrage','Volet(s)','Éclairage','Interrupteurs et prises','Chauffage','Meubles hauts','Meubles bas, portes et tiroirs','Plan de travail et crédence','Évier, robinetterie, évacuation','Plaque de cuisson','Hotte']},
-  sde:{nom:"Salle d'eau",el:['Porte','Sol','Murs, faïence et joints','Plafond','Fenêtre','Douche ou baignoire, parois','Robinetterie de douche','Lavabo ou meuble vasque, robinet','Miroir','Sèche-serviettes ou chauffage','Éclairage, prises, interrupteurs','Aération / VMC','Chauffe-eau']},
+  entree:{nom:'Entrée',el:["Porte d'entrée, serrure, poignée",'Sol et plinthes','Murs','Plafond','Éclairage','Interrupteurs et prises','Interphone','Détecteur de fumée','Tableau électrique','Placard']},
+  sejour:{nom:'Séjour',el:['Porte','Sol et plinthes','Murs','Plafond','Fenêtre(s) et vitrage','Volet(s)','Éclairage','Interrupteurs et prises']},
+  chambre:{nom:'Chambre',el:['Porte','Sol et plinthes','Murs','Plafond','Fenêtre(s) et vitrage','Volet(s)','Éclairage','Interrupteurs et prises','Placard']},
+  cuisine:{nom:'Cuisine',el:['Porte','Sol et plinthes','Murs','Plafond','Fenêtre(s) et vitrage','Volet(s)','Éclairage','Interrupteurs et prises','Meubles hauts','Meubles bas, portes et tiroirs','Plan de travail et crédence','Évier, robinetterie, évacuation','Plaque de cuisson','Hotte']},
+  sde:{nom:"Salle d'eau",el:['Porte','Sol','Murs, faïence et joints','Plafond','Fenêtre','Douche ou baignoire, parois','Robinetterie de douche','Lavabo ou meuble vasque, robinet','Miroir','Sèche-serviettes','Éclairage, prises, interrupteurs','Aération / VMC','Chauffe-eau']},
   wc:{nom:'WC',el:['Porte','Sol','Murs','Plafond',"Cuvette, abattant, chasse d'eau",'Éclairage','Aération / VMC']},
-  piece_principale:{nom:'Pièce principale',el:["Porte d'entrée, serrure, poignée",'Sol','Plinthes','Murs','Plafond','Fenêtre(s) et vitrage','Volet(s)','Éclairage','Interrupteurs et prises','Chauffage','Tableau électrique','Détecteur de fumée']},
+  piece_principale:{nom:'Pièce principale',el:["Porte d'entrée, serrure, poignée",'Sol et plinthes','Murs','Plafond','Fenêtre(s) et vitrage','Volet(s)','Éclairage','Interrupteurs et prises','Tableau électrique','Détecteur de fumée']},
   coin_cuisine:{nom:'Coin cuisine',el:['Meubles hauts','Meubles bas, portes et tiroirs','Plan de travail et crédence','Évier, robinetterie, évacuation','Plaque de cuisson','Hotte']},
-  sde_wc:{nom:"Salle d'eau avec WC",el:['Porte','Sol','Murs, faïence et joints','Plafond','Douche ou baignoire, parois','Robinetterie de douche','Lavabo ou meuble vasque, robinet','Miroir',"WC : cuvette, abattant, chasse d'eau",'Sèche-serviettes ou chauffage','Éclairage, prises, interrupteurs','Aération / VMC','Chauffe-eau']},
+  sde_wc:{nom:"Salle d'eau avec WC",el:['Porte','Sol','Murs, faïence et joints','Plafond','Douche ou baignoire, parois','Robinetterie de douche','Lavabo ou meuble vasque, robinet','Miroir',"WC : cuvette, abattant, chasse d'eau",'Sèche-serviettes','Éclairage, prises, interrupteurs','Aération / VMC','Chauffe-eau']},
   exterieur:{nom:'Extérieur / terrasse',el:['Sol','Garde-corps','Éclairage','Prise extérieure']},
   autre:{nom:'Autre pièce',el:['Porte','Sol','Murs','Plafond','Éclairage']}
 };
@@ -182,9 +193,9 @@ async function processPhoto(file,label){
   const rec={id:uid(),edlId:cur.id,num,label,w,h,takenAt:now.toISOString(),blob};
   await dbPut('photos',rec);return rec.id;
 }
-function photoBlock(path,label){
+function photoBlock(path,label,mic){
   const ids=getPath(cur,path)||[];const ro=locked();
-  return `<div class="photos" data-path="${path}" data-label="${esc(label)}">${ids.map(id=>`<img data-ph="${id}" data-act="viewPh" data-id="${id}" data-path="${path}" alt="">`).join('')}${ro?'':`<label class="addph" title="Prendre une photo">📷<input type="file" accept="image/*" capture="environment" data-photo></label><label class="addph" title="Choisir dans la galerie">🖼️<input type="file" accept="image/*" multiple data-photo></label>`}</div>`;
+  return `<div class="photos" data-path="${path}" data-label="${esc(label)}"${mic?' data-mic="1"':''}>${mic&&!ro?micBtn():''}${ids.map(id=>`<img data-ph="${id}" data-act="viewPh" data-id="${id}" data-path="${path}" alt="">`).join('')}${ro?'':`<label class="addph" title="Prendre une photo">📷<input type="file" accept="image/*" capture="environment" data-photo></label><label class="addph" title="Choisir dans la galerie">🖼️<input type="file" accept="image/*" multiple data-photo></label>`}</div>`;
 }
 function allPhotoIds(e){const ids=[...e.compteurs.elec.photos,...e.compteurs.eau.photos];e.pieces.forEach(pc=>{pc.elements.forEach(el=>ids.push(...el.photos));ids.push(...pc.photos);});return ids;}
 
@@ -213,7 +224,7 @@ function piecesFrom(l){
   if(Array.isArray(l.pieces)&&l.pieces.length)list=l.pieces.map(p=>({nom:p.nom||(MODELES[p.modele]||MODELES.autre).nom,modele:p.modele||'autre',elements:p.elements||(MODELES[p.modele]||MODELES.autre).el}));
   else list=(TYPES[l.type]||TYPES.T2).map(k=>({nom:MODELES[k].nom,modele:k,elements:MODELES[k].el}));
   const count={};list.filter(p=>p.modele==='chambre').length>1&&list.forEach(p=>{if(p.modele==='chambre'&&p.nom==='Chambre'){count.c=(count.c||0)+1;p.nom='Chambre '+count.c;}});
-  return list.map(p=>({id:uid(),nom:p.nom,modele:p.modele,obs:'',mobilier:'',photos:[],elements:p.elements.map(n=>({id:uid(),nom:n,etat:'',obs:'',photos:[]}))}));
+  return list.map(p=>({id:uid(),nom:p.nom,modele:p.modele,obs:'',mobilier:'',photos:[],elements:epure(p.elements).map(n=>({id:uid(),nom:n,etat:'',obs:'',photos:[]}))}));
 }
 const commune=a=>{const m=/\d{5}\s+([^,\n]+)/.exec(a||'');return m?m[1].trim():'';};
 async function newEdl(logId,type){
@@ -223,7 +234,7 @@ async function newEdl(logId,type){
     bailleur:{nom:b.nom||'',immatriculation:b.immatriculation||'',adresse:b.adresse||'',representant:b.representant||''},
     date:todayISO(),heureDebut:hhmm(),heureFin:'',lieu:commune(l.adresse),
     locataires:[{prenom:'',nom:'',email:'',tel:''}],sortie:{nouvelleAdresse:'',dateEntree:''},
-    chauffage:l.chauffage||'',eauChaude:l.eauChaude||'',
+    chauffage:l.chauffage||CHAUFFAGE,eauChaude:l.eauChaude||EAU_CHAUDE,
     compteurs:{elec:{prm:l.prm||'',index:'',indexHC:'',photos:[]},eau:{present:l.compteurEau===true?true:l.compteurEau===false?false:null,numero:'',index:'',photos:[]}},
     cles:CLES.map(n=>({nom:n,nombre:'',obs:''})),pieces:piecesFrom(l),
     commentaireBailleur:'',reservesLocataire:'',photoSeq:0,signatures:null,hash:null,lockedAt:null};
@@ -260,9 +271,10 @@ function problems(e){
   if(!(e.bailleur.nom||'').trim())p.push(['infos','Nom du bailleur']);
   if(!(e.bailleur.adresse||'').trim())p.push(['infos','Adresse (siège) du bailleur']);
   if(e.type==='sortie'){if(!(e.sortie.nouvelleAdresse||'').trim())p.push(['infos','Nouvelle adresse du locataire']);if(!e.sortie.dateEntree)p.push(['infos',"Date de l'état des lieux d'entrée"]);}
+  if(!e.compteurs.elec.photos.length)p.push(['compteurs','Photo du compteur électrique']);
   if(!String(e.compteurs.elec.index).trim())p.push(['compteurs','Index du compteur électrique']);
   if(e.compteurs.eau.present===null)p.push(['compteurs',"Compteur d'eau : indiquer s'il existe"]);
-  else if(e.compteurs.eau.present&&!String(e.compteurs.eau.index).trim())p.push(['compteurs',"Index du compteur d'eau"]);
+  else if(e.compteurs.eau.present){if(!e.compteurs.eau.photos.length)p.push(['compteurs',"Photo du compteur d'eau"]);if(!String(e.compteurs.eau.index).trim())p.push(['compteurs',"Index du compteur d'eau"]);}
   if(!e.cles.some(c=>Number(c.nombre)>0))p.push(['cles','Nombre de clés remises']);
   e.pieces.forEach((pc,i)=>{const n=pc.elements.filter(x=>!x.etat).length;if(n)p.push(['piece:'+i,`${pc.nom} : ${n} élément${n>1?'s':''} sans état`]);});
   if(!e.pieces.length)p.push(['edl','Aucune pièce']);
@@ -301,7 +313,7 @@ VIEWS.logement=async p=>{
 };
 VIEWS.logEdit=async p=>{
   const cfg=await getCfg();
-  if(!form||form._id!==(p.id||'new')){const l=p.id?cfg.logements.find(x=>x.id===p.id):null;form=JSON.parse(JSON.stringify(l||{nom:'',adresse:'',type:'T2',surface:'',meuble:false,bailleur:cfg.bailleurs[0]?cfg.bailleurs[0].id:'',chauffage:'',eauChaude:'',compteurEau:null,prm:''}));form._id=p.id||'new';
+  if(!form||form._id!==(p.id||'new')){const l=p.id?cfg.logements.find(x=>x.id===p.id):null;form=JSON.parse(JSON.stringify(l||{nom:'',adresse:'',type:'T2',surface:'',meuble:false,bailleur:cfg.bailleurs[0]?cfg.bailleurs[0].id:'',chauffage:CHAUFFAGE,eauChaude:EAU_CHAUDE,compteurEau:null,prm:''}));form._id=p.id||'new';form.chauffage=form.chauffage||CHAUFFAGE;form.eauChaude=form.eauChaude||EAU_CHAUDE;
     if(!form.prochainLocataire||Array.isArray(form.prochainLocataire))form.prochainLocataire=Object.assign({prenom:'',nom:'',email:'',tel:''},Array.isArray(form.prochainLocataire)?form.prochainLocataire[0]:{});}
   setTitle(p.id?'Modifier le logement':'Nouveau logement');const f=form;
   const opt=(v,t,s)=>`<option value="${esc(v)}"${s?' selected':''}>${esc(t)}</option>`;
@@ -341,7 +353,7 @@ VIEWS.sec_infos=async p=>{
   $v().innerHTML=`<div class="save" id="savest"></div>
   <div class="card"><label>Type</label><div class="seg">${segT}</div>
   <div class="grid2"><div><label>Date</label><input type="date" data-bind="date" value="${esc(e.date)}"></div><div><label>Heure de début</label><input type="time" data-bind="heureDebut" value="${esc(e.heureDebut)}"></div></div>
-  ${e.type==='sortie'?`<label>Date de l'état des lieux d'entrée</label><input type="date" data-bind="sortie.dateEntree" value="${esc(e.sortie.dateEntree)}"><label>Nouvelle adresse du locataire (obligatoire)</label><div class="obs"><textarea data-bind="sortie.nouvelleAdresse">${esc(e.sortie.nouvelleAdresse)}</textarea><button class="mic" data-act="mic">🎤</button></div>`:''}</div>
+  ${e.type==='sortie'?`<label>Date de l'état des lieux d'entrée</label><input type="date" data-bind="sortie.dateEntree" value="${esc(e.sortie.dateEntree)}"><label>Nouvelle adresse du locataire (obligatoire)</label><div class="obs"><textarea data-bind="sortie.nouvelleAdresse">${esc(e.sortie.nouvelleAdresse)}</textarea>${micBtn()}</div>`:''}</div>
   <h2>Locataire(s)</h2>${e.locataires.map((l,i)=>`<div class="card"><div class="grid2"><div><label>Prénom</label><input data-bind="locataires.${i}.prenom" value="${esc(l.prenom)}" autocomplete="off"></div><div><label>Nom</label><input data-bind="locataires.${i}.nom" value="${esc(l.nom)}" autocomplete="off"></div></div><label>E-mail (envoi du PDF)</label><input type="email" data-bind="locataires.${i}.email" value="${esc(l.email)}"><label>Téléphone</label><input type="tel" data-bind="locataires.${i}.tel" value="${esc(l.tel)}">${e.locataires.length>1?`<button class="btn small danger" data-act="delLoc" data-i="${i}">Retirer ce locataire</button>`:''}</div>`).join('')}
   <button class="btn" data-act="addLoc">+ Ajouter un locataire</button>
   <h2>Logement</h2><div class="card"><label>Logement</label><input data-bind="logement.nom" value="${esc(e.logement.nom)}"><label>Adresse</label><textarea data-bind="logement.adresse">${esc(e.logement.adresse)}</textarea><div class="grid2"><div><label>Type</label><input data-bind="logement.type" value="${esc(e.logement.type)}"></div><div><label>Surface</label><input data-bind="logement.surface" value="${esc(e.logement.surface)}"></div></div><label>Chauffage</label><input data-bind="chauffage" value="${esc(e.chauffage)}" placeholder="ex : électrique, individuel"><label>Eau chaude</label><input data-bind="eauChaude" value="${esc(e.eauChaude)}" placeholder="ex : ballon électrique, individuel"></div>
@@ -351,12 +363,12 @@ VIEWS.sec_infos=async p=>{
 VIEWS.sec_compteurs=async p=>{
   await loadEdl(p.id);const c=cur.compteurs;setTitle('Compteurs');
   $v().innerHTML=`<div class="save" id="savest"></div>
-  <div class="card"><b>Électricité (Linky)</b><p class="hint">Les touches + et − du Linky font défiler les index puis le numéro de point de livraison (PRM). Photographie chaque écran utile.</p>
-  <label>Numéro PRM (14 chiffres)</label><input inputmode="numeric" data-bind="compteurs.elec.prm" value="${esc(c.elec.prm)}">
+  <div class="card meter"><b>Électricité (Linky)</b><p class="hint">Photo obligatoire. Les touches + et − du Linky font défiler les écrans : photographie l'index et le numéro PRM, puis recopie l'index (touche la photo pour l'agrandir).</p>
+  ${photoBlock('compteurs.elec.photos','Compteur électrique')}
   <div class="grid2"><div><label>Index total ou heures pleines (kWh)</label><input inputmode="numeric" data-bind="compteurs.elec.index" value="${esc(c.elec.index)}"></div><div><label>Heures creuses (kWh), si option</label><input inputmode="numeric" data-bind="compteurs.elec.indexHC" value="${esc(c.elec.indexHC)}"></div></div>
-  ${photoBlock('compteurs.elec.photos','Compteur électrique')}</div>
-  <div class="card"><b>Eau</b><label>Le logement a-t-il son propre compteur d'eau ?</label><div class="seg"><button class="${c.eau.present===true?'on':''}" data-act="eauPresent" data-v="1">Oui</button><button class="${c.eau.present===false?'on':''}" data-act="eauPresent" data-v="0">Non</button></div>
-  ${c.eau.present===true?`<div class="grid2"><div><label>N° du compteur</label><input data-bind="compteurs.eau.numero" value="${esc(c.eau.numero)}"></div><div><label>Index (m³)</label><input inputmode="decimal" data-bind="compteurs.eau.index" value="${esc(c.eau.index)}"></div></div>${photoBlock('compteurs.eau.photos',"Compteur d'eau")}`:c.eau.present===false?'<p class="hint">Sans objet : pas de compteur individuel d\'eau.</p>':''}</div>
+  <details><summary>Numéro PRM (facultatif s'il est sur la photo)</summary><input inputmode="numeric" data-bind="compteurs.elec.prm" value="${esc(c.elec.prm)}" aria-label="Numéro PRM"></details></div>
+  <div class="card meter"><b>Eau</b><label>Le logement a-t-il son propre compteur d'eau ?</label><div class="seg"><button class="${c.eau.present===true?'on':''}" data-act="eauPresent" data-v="1">Oui</button><button class="${c.eau.present===false?'on':''}" data-act="eauPresent" data-v="0">Non</button></div>
+  ${c.eau.present===true?`<p class="hint">Photo obligatoire, puis recopie l'index.</p>${photoBlock('compteurs.eau.photos',"Compteur d'eau")}<label>Index (m³)</label><input inputmode="decimal" data-bind="compteurs.eau.index" value="${esc(c.eau.index)}"><details><summary>Numéro du compteur (facultatif s'il est sur la photo)</summary><input data-bind="compteurs.eau.numero" value="${esc(c.eau.numero)}" aria-label="Numéro du compteur d'eau"></details>`:c.eau.present===false?'<p class="hint">Sans objet : pas de compteur individuel d\'eau.</p>':''}</div>
   <button class="btn primary" data-act="back">Terminé</button>`;
 };
 VIEWS.sec_cles=async p=>{
@@ -370,8 +382,8 @@ function elCard(i,j,el,sortie){
   return `<div class="el ${el.etat?'done':''}"><div class="elhead"><input data-bind="${path}.nom" value="${esc(el.nom)}"><button class="x" data-act="delEl" data-pi="${i}" data-ei="${j}" aria-label="Supprimer l'élément">×</button></div>
   ${sortie&&el.ref?`<div class="ref">Entrée : ${esc(el.ref.etat||'–')}${el.ref.obs?' · '+esc(el.ref.obs):''}</div>`:''}
   <div class="seg">${ETATS.map(s=>`<button class="${el.etat===s?'on':''}" data-act="etat" data-pi="${i}" data-ei="${j}" data-v="${s}">${s}</button>`).join('')}</div>
-  <div class="obs"><textarea rows="1" data-bind="${path}.obs" placeholder="Remarque (ou dicte avec le micro)">${esc(el.obs)}</textarea><button class="mic" data-act="mic" aria-label="Dicter">🎤</button></div>
-  ${photoBlock(path+'.photos',`${cur.pieces[i].nom} – ${el.nom}`)}</div>`;
+  <textarea class="rem" rows="2" data-bind="${path}.obs" placeholder="Remarque">${esc(el.obs)}</textarea>
+  ${photoBlock(path+'.photos',`${cur.pieces[i].nom} – ${el.nom}`,true)}</div>`;
 }
 VIEWS.sec_piece=async p=>{
   await loadEdl(p.id);const i=Number(p.i);const pc=cur.pieces[i];if(!pc){history.back();return;}
@@ -379,17 +391,17 @@ VIEWS.sec_piece=async p=>{
   $v().innerHTML=`<div class="save" id="savest"></div>
   <div class="card"><label>Nom de la pièce</label><input data-bind="pieces.${i}.nom" value="${esc(pc.nom)}"><p class="hint" style="margin-bottom:0">TB très bon · B bon · M moyen · MV mauvais · Absent. Touche à nouveau un état pour l'effacer. <b id="cnt">${d}/${pc.elements.length} renseignés</b></p></div>
   <div class="els">${pc.elements.map((el,j)=>elCard(i,j,el,sortie)).join('')}</div><div style="height:10px"></div>
-  <div class="card"><label>Ajouter un élément</label><div class="obs"><input id="newEl" placeholder="ex : Climatisation, Placard"><button class="mic" data-act="addEl" data-pi="${i}" aria-label="Ajouter">＋</button></div></div>
+  <div class="card"><label>Ajouter un élément</label><div class="obs"><input id="newEl" placeholder="ex : Climatisation, Placard"><button class="plus" data-act="addEl" data-pi="${i}" aria-label="Ajouter">＋</button></div></div>
   <button class="btn ok" data-act="restBon" data-pi="${i}">Tout le reste de la pièce est bon</button>
-  <h2>Pièce entière</h2><div class="card"><label>Observations générales</label><div class="obs"><textarea data-bind="pieces.${i}.obs">${esc(pc.obs)}</textarea><button class="mic" data-act="mic">🎤</button></div>
-  ${cur.logement.meuble?`<label>Mobilier de la pièce (meublé) : élément et état</label><div class="obs"><textarea data-bind="pieces.${i}.mobilier" placeholder="ex : lit 140 et matelas (B), 2 chaises (M)">${esc(pc.mobilier)}</textarea><button class="mic" data-act="mic">🎤</button></div>`:''}
+  <h2>Pièce entière</h2><div class="card"><label>Observations générales</label><div class="obs"><textarea data-bind="pieces.${i}.obs">${esc(pc.obs)}</textarea>${micBtn()}</div>
+  ${cur.logement.meuble?`<label>Mobilier de la pièce (meublé) : élément et état</label><div class="obs"><textarea data-bind="pieces.${i}.mobilier" placeholder="ex : lit 140 et matelas (B), 2 chaises (M)">${esc(pc.mobilier)}</textarea>${micBtn()}</div>`:''}
   <label>Photos d'ensemble</label>${photoBlock(`pieces.${i}.photos`,`${pc.nom} – vue d'ensemble`)}</div>
   ${i+1<cur.pieces.length?`<button class="btn primary" data-act="sec" data-v="sec_piece" data-i="${i+1}" data-replace="1">Pièce suivante : ${esc(cur.pieces[i+1].nom)} ›</button>`:`<button class="btn primary" data-act="back">Retour au sommaire</button>`}
   <button class="btn danger" data-act="delPiece" data-pi="${i}">Supprimer cette pièce</button>`;
 };
 VIEWS.sec_comment=async p=>{
   await loadEdl(p.id);setTitle('Commentaires');
-  $v().innerHTML=`<div class="save" id="savest"></div><div class="card"><label>Commentaires du bailleur (facultatif)</label><div class="obs"><textarea data-bind="commentaireBailleur" style="min-height:120px">${esc(cur.commentaireBailleur)}</textarea><button class="mic" data-act="mic">🎤</button></div></div><button class="btn primary" data-act="back">Terminé</button>`;
+  $v().innerHTML=`<div class="save" id="savest"></div><div class="card"><label>Commentaires du bailleur (facultatif)</label><div class="obs"><textarea data-bind="commentaireBailleur" style="min-height:120px">${esc(cur.commentaireBailleur)}</textarea>${micBtn()}</div></div><button class="btn primary" data-act="back">Terminé</button>`;
 };
 VIEWS.check=async p=>{
   await loadEdl(p.id);setTitle('Vérification');const pr=problems(cur);
@@ -401,7 +413,7 @@ function summaryHTML(e){
   return `<div class="card"><b>${e.type==='sortie'?'État des lieux de sortie':"État des lieux d'entrée"}</b><div class="hint">${esc(e.logement.nom)} – ${esc(e.logement.adresse)}</div>
   <div>Le ${fr(e.date)}, début ${esc(e.heureDebut)}${e.heureFin?', fin '+esc(e.heureFin):''}</div><div>Bailleur : ${esc(e.bailleur.nom)}${e.bailleur.representant?', '+repr(e.bailleur)+esc(e.bailleur.representant):''}</div><div>Locataire(s) : ${esc(names(e))}</div>
   ${e.type==='sortie'?`<div>État des lieux d'entrée du ${fr(e.sortie.dateEntree)}</div><div>Nouvelle adresse : ${esc(e.sortie.nouvelleAdresse)}</div>`:''}<div>Chauffage : ${esc(e.chauffage||'—')} · Eau chaude : ${esc(e.eauChaude||'—')}</div></div>
-  <div class="card"><b>Compteurs</b><table class="sum"><tr><td>Électricité</td><td>PRM ${esc(c.elec.prm||'—')}<br>Index ${esc(c.elec.index)} kWh${c.elec.indexHC?` · HC ${esc(c.elec.indexHC)} kWh`:''}${ph(c.elec.photos.length)}</td></tr><tr><td>Eau</td><td>${c.eau.present?`N° ${esc(c.eau.numero||'—')} · index ${esc(c.eau.index)} m³${ph(c.eau.photos.length)}`:'Pas de compteur individuel'}</td></tr></table></div>
+  <div class="card"><b>Compteurs</b><table class="sum"><tr><td>Électricité</td><td>${c.elec.prm?'PRM '+esc(c.elec.prm)+'<br>':''}Index ${esc(c.elec.index)} kWh${c.elec.indexHC?` · HC ${esc(c.elec.indexHC)} kWh`:''}${ph(c.elec.photos.length)}</td></tr><tr><td>Eau</td><td>${c.eau.present?`${c.eau.numero?'N° '+esc(c.eau.numero)+' · ':''}Index ${esc(c.eau.index)} m³${ph(c.eau.photos.length)}`:'Pas de compteur individuel'}</td></tr></table></div>
   <div class="card"><b>Clés et accès</b><table class="sum">${e.cles.filter(k=>k.nombre||k.obs).map(k=>`<tr><td>${esc(k.nom)}</td><td><b>${esc(k.nombre)}</b></td><td>${esc(k.obs)}</td></tr>`).join('')}</table></div>
   ${e.pieces.map(pc=>`<div class="card"><b>${esc(pc.nom)}</b><table class="sum">${pc.elements.map(el=>`<tr><td>${esc(el.nom)}</td><td><b>${esc(el.etat)}</b></td><td>${esc(el.obs)}${ph(el.photos.length)}</td></tr>`).join('')}</table>${pc.obs?`<p>${esc(pc.obs)}</p>`:''}${pc.mobilier?`<p><b>Mobilier :</b> ${esc(pc.mobilier)}</p>`:''}${pc.photos.length?`<p class="hint">${pc.photos.length} photo(s) d'ensemble</p>`:''}</div>`).join('')}
   ${e.commentaireBailleur?`<div class="card"><b>Commentaires du bailleur</b><p>${esc(e.commentaireBailleur)}</p></div>`:''}`;
@@ -409,7 +421,7 @@ function summaryHTML(e){
 VIEWS.relecture=async p=>{
   await loadEdl(p.id);setTitle('Relecture');const ro=locked();
   $v().innerHTML=`<div class="save" id="savest"></div>${ro?'':'<div class="card info"><b>À montrer au locataire.</b> Il relit tout, puis note ses réserves en bas s\'il en a.</div>'}${summaryHTML(cur)}
-  ${ro?`<div class="card"><b>Réserves du locataire</b><p>${esc(cur.reservesLocataire||'Aucune')}</p></div>`:`<div class="card"><label>Réserves ou remarques du locataire</label><div class="obs"><textarea data-bind="reservesLocataire" placeholder="Vide = aucune réserve">${esc(cur.reservesLocataire)}</textarea><button class="mic" data-act="mic">🎤</button></div></div><button class="btn primary" data-act="go" data-v="signatures">Passer aux signatures</button>`}`;
+  ${ro?`<div class="card"><b>Réserves du locataire</b><p>${esc(cur.reservesLocataire||'Aucune')}</p></div>`:`<div class="card"><label>Réserves ou remarques du locataire</label><div class="obs"><textarea data-bind="reservesLocataire" placeholder="Vide = aucune réserve">${esc(cur.reservesLocataire)}</textarea>${micBtn()}</div></div><button class="btn primary" data-act="go" data-v="signatures">Passer aux signatures</button>`}`;
 };
 let SIGNERS=[];
 VIEWS.signatures=async p=>{
@@ -443,14 +455,15 @@ async function viewLocked(e){
   <button class="btn" data-act="dlPdf">Enregistrer le PDF sur le téléphone</button>
   <button class="btn" data-act="go" data-v="relecture">Revoir le contenu</button>
   <button class="btn" data-act="verify">Vérifier que rien n'a été modifié</button>
-  <button class="btn" data-act="backupNow">Sauvegarder toutes les données</button>`;
+  <button class="btn" data-act="backupNow">Sauvegarder toutes les données</button>
+  <button class="btn danger" data-act="delEdl">Supprimer cet état des lieux</button>`;
 }
 VIEWS.settings=async()=>{
   setTitle('Réglages');const cfg=await getCfg();const last=await dbGet('kv','lastBackup');
   let est='';if(navigator.storage&&navigator.storage.estimate){const s=await navigator.storage.estimate();est=`${(s.usage/1048576).toFixed(1)} Mo utilisés sur ce téléphone`;}
   const pers=navigator.storage&&navigator.storage.persisted?await navigator.storage.persisted():false;
   const th=document.documentElement.dataset.theme;
-  $v().innerHTML=`<div class="card"><b>Affichage</b><div class="seg">${[['dark','Sombre'],['light','Clair'],['auto','Automatique']].map(([v,t])=>`<button class="${th===v?'on':''}" data-act="theme" data-t="${v}">${t}</button>`).join('')}</div><p class="hint">Le thème clair se lit mieux en plein soleil. « Automatique » suit le réglage du téléphone.</p></div>
+  $v().innerHTML=`<div class="card"><b>Affichage</b><div class="seg">${[['dark','Sombre'],['light','Clair'],['auto','Automatique']].map(([v,t])=>`<button class="${th===v?'on':''}" data-act="theme" data-t="${v}">${t}</button>`).join('')}</div><p class="hint">Le thème clair se lit mieux en plein soleil. « Automatique » suit le réglage du téléphone.</p><label>Taille du texte</label><div class="seg">${[['s','Petite'],['m','Moyenne'],['l','Grande']].map(([v,t])=>`<button class="${(document.documentElement.dataset.size||'m')===v?'on':''}" data-act="size" data-s="${v}">${t}</button>`).join('')}</div></div>
   <div class="card"><b>Logements</b><p class="hint">${cfg.logements.length} logement(s) chargé(s).</p><button class="btn" data-act="importCfg">Ouvrir un fichier de logements</button><button class="btn" data-act="newLogement">Ajouter un logement à la main</button></div>
   <div class="card"><b>Sauvegarde</b><p class="hint">Les données sont enregistrées uniquement dans ce téléphone. Dernière sauvegarde : ${last?frDT(last):'jamais'}. Range le fichier dans OneDrive.</p><button class="btn primary" data-act="backupNow">Créer une sauvegarde</button><button class="btn" data-act="restore">Restaurer une sauvegarde</button></div>
   <div class="card"><b>Stockage</b><p class="hint">${esc(est)}. Protection contre l'effacement automatique : ${pers?'activée':'non activée'}.</p>${pers?'':'<button class="btn" data-act="persist">Activer la protection</button>'}</div>
@@ -502,8 +515,8 @@ async function buildPdf(e){
   para(`Établi le ${fr(e.date)}, de ${e.heureDebut||'—'} à ${e.heureFin||'—'}, à ${e.lieu||'—'}.${isS?` État des lieux d'entrée du ${fr(e.sortie.dateEntree)}.`:''}`,9);
   const c=e.compteurs;
   table(['Compteurs','Numéro / PRM','Index relevé','Photos'],[
-    ['Électricité',c.elec.prm?'PRM '+c.elec.prm:'—',`${c.elec.index} kWh${c.elec.indexHC?'\nHeures creuses : '+c.elec.indexHC+' kWh':''}`,refs(c.elec.photos)],
-    c.eau.present?['Eau',c.eau.numero||'—',`${c.eau.index} m³`,refs(c.eau.photos)]:['Eau','Pas de compteur individuel','','']
+    ['Électricité',c.elec.prm?'PRM '+c.elec.prm:'Voir photo(s)',`${c.elec.index} kWh${c.elec.indexHC?'\nHeures creuses : '+c.elec.indexHC+' kWh':''}`,refs(c.elec.photos)],
+    c.eau.present?['Eau',c.eau.numero||'Voir photo(s)',`${c.eau.index} m³`,refs(c.eau.photos)]:['Eau','Pas de compteur individuel','','']
   ],[34,60,58,30]);
   para(`Chauffage : ${e.chauffage||'—'}. Eau chaude : ${e.eauChaude||'—'}.`);
   table(['Clés et accès','Nombre','Observations'],e.cles.filter(k=>k.nombre||k.obs).map(k=>[k.nom,String(k.nombre||''),k.obs||'']),[64,20,98]);
@@ -517,7 +530,7 @@ async function buildPdf(e){
   }
   if(e.commentaireBailleur){heading('Commentaires du bailleur');para(e.commentaireBailleur,9);}
   heading('Réserves du locataire');para(e.reservesLocataire||'Aucune réserve.',9);
-  if(!isS&&c.elec.prm){need(14);font(9,true);const t=wrap(`Électricité : pour ouvrir votre contrat auprès du fournisseur de votre choix, communiquez le numéro de point de livraison (PRM) ${c.elec.prm} et l'index relevé ci-dessus.`,CW-6);const h=t.length*3.9+4;doc.setDrawColor(20);doc.rect(M,y,CW,h);doc.text(t,M+3,y+4.6);y+=h+4;}
+  if(!isS&&(c.elec.prm||c.elec.photos.length)){need(14);font(9,true);const t=wrap(`Électricité : pour ouvrir votre contrat auprès du fournisseur de votre choix, communiquez le numéro de point de livraison (PRM) ${c.elec.prm?c.elec.prm:'affiché par le compteur (photos '+refs(c.elec.photos)+')'} et l'index relevé ci-dessus.`,CW-6);const h=t.length*3.9+4;doc.setDrawColor(20);doc.rect(M,y,CW,h);doc.text(t,M+3,y+4.6);y+=h+4;}
   para(isS?"Établi contradictoirement et amiablement par les parties lors de la restitution des clés (article 3-2 de la loi n° 89-462 du 6 juillet 1989, décret n° 2016-382 du 30 mars 2016), il se compare à l'état des lieux d'entrée. Établi sous forme électronique et signé sur écran par chacune des parties, il est remis à chacune d'elles par voie dématérialisée au moment de sa signature. Les parties reconnaissent à ce document et aux signatures qu'il comporte la même force probante qu'un écrit signé sur papier (articles 1366 et 1367 du code civil)."
     :"Établi contradictoirement et amiablement par les parties lors de la remise des clés (article 3-2 de la loi n° 89-462 du 6 juillet 1989, décret n° 2016-382 du 30 mars 2016), il est annexé au bail. Le locataire peut demander au bailleur de le compléter dans un délai de dix jours à compter de son établissement et, pour les éléments de chauffage, pendant le premier mois de la période de chauffe. Établi sous forme électronique et signé sur écran par chacune des parties, il est remis à chacune d'elles par voie dématérialisée au moment de sa signature. Les parties reconnaissent à ce document et aux signatures qu'il comporte la même force probante qu'un écrit signé sur papier (articles 1366 et 1367 du code civil).",7.8);
   heading('Signatures');
@@ -595,6 +608,7 @@ const A={};
 A.back=()=>history.back();
 A.settings=()=>go('settings');
 A.theme=a=>{const t=a.dataset.t;document.documentElement.dataset.theme=t;try{localStorage.setItem('edl-theme',t);}catch(_){}applyThemeColor();render(true);};
+A.size=a=>{const s=a.dataset.s;document.documentElement.dataset.size=s;try{localStorage.setItem('edl-size',s);}catch(_){}render(true);};
 function applyThemeColor(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--head').trim()||'#13202e';}
 A.go=a=>go(a.dataset.v,{id:cur.id});
 A.sec=a=>go(a.dataset.v,{id:cur.id,i:a.dataset.i},!!a.dataset.replace);
@@ -630,9 +644,16 @@ A.restBon=a=>{const pc=cur.pieces[a.dataset.pi];const n=pc.elements.filter(e=>!e
 A.addEl=a=>{const inp=document.getElementById('newEl');const n=inp.value.trim();if(!n){inp.focus();return;}cur.pieces[a.dataset.pi].elements.push({id:uid(),nom:n,etat:'',obs:'',photos:[]});save();render(true);};
 A.delEl=async a=>{const pc=cur.pieces[a.dataset.pi];const el=pc.elements[a.dataset.ei];if(!confirm(`Supprimer « ${el.nom} »${el.photos.length?' et ses photos':''} ?`))return;
   for(const id of el.photos)await dbDel('photos',id);pc.elements.splice(Number(a.dataset.ei),1);save();render(true);};
-A.mic=a=>{const ta=a.parentElement.querySelector('textarea,input');if(ta&&!ta.disabled)dictate(ta,a);};
+A.mic=a=>{const ta=(a.closest('.el,.obs')||a.parentElement).querySelector('textarea');if(ta&&!ta.disabled)dictate(ta,a);};
 A.goProb=a=>{const k=a.dataset.k;if(k.startsWith('piece:'))go('sec_piece',{id:cur.id,i:k.slice(6)});else if(k==='edl')go('edl',{id:cur.id});else go('sec_'+k,{id:cur.id});};
-A.delEdl=async()=>{if(!confirm('Supprimer définitivement ce brouillon et ses photos ?'))return;for(const id of allPhotoIds(cur))await dbDel('photos',id);await dbDel('edl',cur.id);cur=null;toast('Brouillon supprimé');go('home',{},true);};
+A.delEdl=async()=>{
+  const signe=cur.statut==='signe';
+  if(!confirm(signe?"Cet état des lieux est SIGNÉ. S'il s'agit d'un vrai, conserve-le : il servira à la sortie. As-tu une sauvegarde ou le PDF ? OK pour continuer vers la suppression.":'Supprimer définitivement ce brouillon et ses photos ?'))return;
+  if(signe&&!confirm(`Dernière confirmation : supprimer définitivement l'état des lieux ${cur.type==='sortie'?'de sortie':"d'entrée"} de ${names(cur)||'—'} (${cur.logement.nom}, ${fr(cur.date)}), ses photos et son PDF ? Impossible à annuler.`))return;
+  clearTimeout(saveT);saveT=null;const e=cur;cur=null;
+  for(const id of allPhotoIds(e)){await dbDel('photos',id);urlCache.delete(id);}
+  await dbDel('kv','pdf:'+e.id);await dbDel('edl',e.id);toast('État des lieux supprimé');go('home',{},true);
+};
 A.viewPh=async a=>{const v=document.getElementById('viewer');v.querySelector('img').src=await photoURL(a.dataset.id);const p=await dbGet('photos',a.dataset.id);v.querySelector('.cap').textContent=p?`${p.num} · ${p.label}`:'';v.dataset.id=a.dataset.id;v.dataset.path=a.dataset.path;v.querySelector('[data-act=delPh]').hidden=locked();v.style.display='flex';};
 A.closeViewer=()=>{document.getElementById('viewer').style.display='none';};
 A.delPh=async()=>{const v=document.getElementById('viewer');if(locked()||!confirm('Supprimer cette photo ?'))return;const arr=getPath(cur,v.dataset.path);const i=arr.indexOf(v.dataset.id);if(i>=0)arr.splice(i,1);await dbDel('photos',v.dataset.id);await saveNow();A.closeViewer();render(true);};
@@ -665,7 +686,7 @@ document.addEventListener('change',async e=>{
   const box=inp.closest('.photos');const path=box.dataset.path,label=box.dataset.label;const files=[...inp.files];inp.value='';if(!files.length)return;
   toast('Photo en cours…',1500);
   for(const f of files){try{const id=await processPhoto(f,label);getPath(cur,path).push(id);}catch(err){toast('Photo non enregistrée : '+err.message,4000);}}
-  await saveNow();const tmp=document.createElement('div');tmp.innerHTML=photoBlock(path,label);box.replaceWith(tmp.firstElementChild);hydrate();
+  await saveNow();const tmp=document.createElement('div');tmp.innerHTML=photoBlock(path,label,!!box.dataset.mic);box.replaceWith(tmp.firstElementChild);hydrate();
 });
 
 /* ---------- démarrage ---------- */
