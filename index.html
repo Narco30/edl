@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#13202e">
+<title>États des lieux</title>
+<script>/* thème choisi sur cet appareil : sombre (défaut), clair ou auto */
+(function(){var t='dark';try{t=localStorage.getItem('edl-theme')||'dark';}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+/* Thème sombre par défaut ; clair via Réglages (pratique en plein soleil) */
+:root{--bg:#0f1620;--card:#18222e;--field:#1f2b38;--soft:#223041;--line:#304052;--txt:#e8edf3;--mut:#9aa8b8;--pri:#3d7bd9;--head:#13202e;--ok:#3aa76d;--bad:#e0574f;--okbg:#1d3a2b;--oktx:#8fd6ae;--wbg:#3d3214;--wtx:#f0cf75;--r:12px;color-scheme:dark}
+:root[data-theme=light]{--bg:#f3f5f8;--card:#fff;--field:#fff;--soft:#f1f4f8;--line:#d9dee5;--txt:#1b2430;--mut:#5f6b7a;--pri:#1f4e8c;--head:#1f4e8c;--ok:#2e8b57;--bad:#c0392b;--okbg:#dff1e6;--oktx:#1f6b40;--wbg:#fdf0cf;--wtx:#7a5600;color-scheme:light}
+@media (prefers-color-scheme:light){:root[data-theme=auto]{--bg:#f3f5f8;--card:#fff;--field:#fff;--soft:#f1f4f8;--line:#d9dee5;--txt:#1b2430;--mut:#5f6b7a;--pri:#1f4e8c;--head:#1f4e8c;--ok:#2e8b57;--bad:#c0392b;--okbg:#dff1e6;--oktx:#1f6b40;--wbg:#fdf0cf;--wtx:#7a5600;color-scheme:light}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--head);color:#fff}
+header h1{flex:1;font-size:17px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:rgba(255,255,255,.16);border:0;color:#fff;font-size:20px;border-radius:10px;min-width:42px;height:40px}
+main{max-width:680px;margin:0 auto;padding:12px 12px calc(60px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:18px 2px 8px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:10px 0 4px}
+label.first,.card>label:first-child{margin-top:0}
+input,textarea,select{width:100%;font:inherit;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--txt)}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.8}
+textarea{min-height:46px;resize:vertical}
+.btn{display:block;width:100%;padding:13px;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:inherit;font-weight:600;color:var(--txt);text-align:center;text-decoration:none}
+.btn.primary{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.small{display:inline-block;width:auto;padding:8px 12px;margin:8px 6px 0 0;font-size:14px}
+.row{display:flex;width:100%;align-items:center;gap:10px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:8px;font:inherit;color:inherit;text-align:left}
+.row .m{flex:1;min-width:0}
+.row small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:12px;font-weight:700;padding:3px 8px;border-radius:20px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--oktx)}.badge.warn{background:var(--wbg);color:var(--wtx)}
+.hint{font-size:13.5px;color:var(--mut);margin:6px 0}
+.info{background:var(--soft)}
+.warnbox{background:var(--wbg);color:var(--wtx);border:1px solid var(--wtx);border-radius:10px;padding:8px 10px;font-size:13.5px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.el{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:var(--r);padding:8px 10px 10px;margin-bottom:10px}
+.el.done{border-left-color:var(--ok)}
+.elhead{display:flex;gap:6px;align-items:center}
+.elhead input{border:0;padding:4px 2px;font-weight:700;background:transparent}
+.x{background:none;border:0;color:var(--mut);font-size:22px;width:38px;height:38px;flex:none}
+.seg{display:flex;gap:5px;margin:6px 0}
+.seg button{flex:1;min-width:0;padding:11px 0;border:1px solid var(--line);border-radius:9px;background:var(--field);font:inherit;font-weight:700;font-size:14px;color:var(--mut)}
+.seg button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.seg button.on[data-v]{color:#fff}
+.seg button.on[data-v=TB]{background:#2e8b57;border-color:#2e8b57}
+.seg button.on[data-v=B]{background:#5aa469;border-color:#5aa469}
+.seg button.on[data-v=M]{background:#d99a00;border-color:#d99a00}
+.seg button.on[data-v=MV]{background:#c0392b;border-color:#c0392b}
+.seg button.on[data-v=Absent]{background:#6c7a89;border-color:#6c7a89}
+.obs{display:flex;gap:6px;align-items:flex-start}
+.obs textarea,.obs input{flex:1}
+.mic{flex:none;width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--field);font-size:20px;padding:0}
+.mic.rec{background:var(--bad);border-color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.photos{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.photos img{width:60px;height:60px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--soft)}
+.addph{display:flex;align-items:center;justify-content:center;width:60px;height:60px;border:1.5px dashed var(--mut);border-radius:8px;font-size:22px;margin:0;color:var(--mut);background:var(--field)}
+.addph input{display:none}
+.ref{font-size:13px;color:var(--mut);background:var(--soft);border-radius:8px;padding:5px 8px;margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:var(--field);font:inherit;font-size:14px;color:var(--txt)}
+canvas.sig{width:100%;height:170px;border:1px solid var(--line);border-radius:10px;background:#fff;touch-action:none;display:block;margin-top:6px}
+.prob{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+table.sum{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.sum td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1b2430;color:#fff;border:1px solid #445468;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center;z-index:60}
+#toast.on{opacity:1}
+#viewer{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:10px}
+#viewer img{max-width:100%;max-height:78vh}
+#viewer .cap{color:#fff;margin-top:8px;font-size:14px}
+.save{font-size:12px;color:var(--mut);text-align:right;min-height:16px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--txt);font-size:14.5px}
+.check input{width:22px;height:22px;flex:none;margin-top:2px}
+.hash{font-family:ui-monospace,Consolas,monospace;font-size:12px;word-break:break-all}
+/* Écran large ou presque carré (téléphone pliant déplié, tablette) : deux colonnes */
+@media (min-width:640px){
+  main{max-width:980px;padding-left:18px;padding-right:18px}
+  .els,.rows2,.sigs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .els>*,.rows2>*,.sigs>*{min-width:0}
+  .els{gap:10px;align-items:start}
+  .els .el{margin-bottom:0}
+  .rows2{gap:0 10px}
+  canvas.sig{height:200px}
+  .sigs{gap:10px}
+  .sigs .card{margin-bottom:0}
+}
+</style>
+</head>
+<body>
+<header><button id="back" data-act="back" hidden aria-label="Retour">‹</button><h1 id="title">États des lieux</h1><button data-act="settings" aria-label="Réglages">⚙</button></header>
+<main id="view"></main>
+<div id="viewer"><img alt=""><div class="cap"></div><div><button class="btn small" data-act="delPh">Supprimer la photo</button><button class="btn small" data-act="closeViewer">Fermer</button></div></div>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+'use strict';
+const APPV='1.0.0 (lot 1)';
+const ETATS=['TB','B','M','MV','Absent'];
+const CLES=["Porte du logement","Porte d'immeuble","Boîte aux lettres","Badge / bip","Autre"];
+const MODELES={
+  entree:{nom:'Entrée',el:["Porte d'entrée, serrure, poignée",'Sol','Plinthes','Murs','Plafond','Éclairage','Interrupteurs et prises','Interphone','Détecteur de fumée','Tableau électrique','Placard']},
+  sejour:{nom:'Séjour',el:['Porte','Sol','Plinthes','Murs','Plafond','Fenêtre(s) et vitrage','Volet(s)','Éclairage','Interrupteurs et prises','Chauffage']},
+  chambre:{nom:'Chambre',el:['Porte','Sol','Plinthes','Murs','Plafond','Fenêtre(s) et vitrage','Volet(s)','Éclairage','Interrupteurs et prises','Chauffage','Placard']},
+  cuisine:{nom:'Cuisine',el:['Porte','Sol','Plinthes','Murs','Plafond','Fenêtre(s) et vitrage','Volet(s)','Éclairage','Interrupteurs et prises','Chauffage','Meubles hauts','Meubles bas, portes et tiroirs','Plan de travail et crédence','Évier, robinetterie, évacuation','Plaque de cuisson','Hotte']},
+  sde:{nom:"Salle d'eau",el:['Porte','Sol','Murs, faïence et joints','Plafond','Fenêtre','Douche ou baignoire, parois','Robinetterie de douche','Lavabo ou meuble vasque, robinet','Miroir','Sèche-serviettes ou chauffage','Éclairage, prises, interrupteurs','Aération / VMC','Chauffe-eau']},
+  wc:{nom:'WC',el:['Porte','Sol','Murs','Plafond',"Cuvette, abattant, chasse d'eau",'Éclairage','Aération / VMC']},
+  piece_principale:{nom:'Pièce principale',el:["Porte d'entrée, serrure, poignée",'Sol','Plinthes','Murs','Plafond','Fenêtre(s) et vitrage','Volet(s)','Éclairage','Interrupteurs et prises','Chauffage','Tableau électrique','Détecteur de fumée']},
+  coin_cuisine:{nom:'Coin cuisine',el:['Meubles hauts','Meubles bas, portes et tiroirs','Plan de travail et crédence','Évier, robinetterie, évacuation','Plaque de cuisson','Hotte']},
+  sde_wc:{nom:"Salle d'eau avec WC",el:['Porte','Sol','Murs, faïence et joints','Plafond','Douche ou baignoire, parois','Robinetterie de douche','Lavabo ou meuble vasque, robinet','Miroir',"WC : cuvette, abattant, chasse d'eau",'Sèche-serviettes ou chauffage','Éclairage, prises, interrupteurs','Aération / VMC','Chauffe-eau']},
+  exterieur:{nom:'Extérieur / terrasse',el:['Sol','Garde-corps','Éclairage','Prise extérieure']},
+  autre:{nom:'Autre pièce',el:['Porte','Sol','Murs','Plafond','Éclairage']}
+};
+const QUICK=['entree','sejour','chambre','cuisine','sde','wc','exterieur','autre'];
+const TYPES={Studio:['piece_principale','coin_cuisine','sde_wc'],T1:['piece_principale','coin_cuisine','sde','wc'],
+  T2:['entree','sejour','cuisine','chambre','sde','wc'],T3:['entree','sejour','cuisine','chambre','chambre','sde','wc'],
+  T4:['entree','sejour','cuisine','chambre','chambre','chambre','sde','wc'],T5:['entree','sejour','cuisine','chambre','chambre','chambre','chambre','sde','wc']};
+
+/* ---------- utilitaires ---------- */
+const $v=()=>document.getElementById('view');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>(self.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+const pad2=n=>String(n).padStart(2,'0');
+const todayISO=(d=new Date())=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const hhmm=(d=new Date())=>`${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+const fr=iso=>{if(!iso)return '';const [y,m,d]=String(iso).slice(0,10).split('-');return `${d}/${m}/${y}`;};
+const frDT=v=>{const d=new Date(v);return `${pad2(d.getDate())}/${pad2(d.getMonth()+1)}/${d.getFullYear()} à ${hhmm(d)}`;};
+const getPath=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+function setPath(o,p,v){const ks=p.split('.');const last=ks.pop();ks.reduce((a,k)=>a[k],o)[last]=v;}
+const repr=b=>/^(SCI|SARL|SAS|EURL|Société)\b/i.test(b.nom||'')?'représentée par ':'représenté par ';
+const names=e=>e.locataires.map(l=>`${l.prenom} ${l.nom}`.trim()).filter(Boolean).join(', ');
+let toastT;function toast(m,ms=2600){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms);}
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('image illisible'));i.src=src;});}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=()=>res(i.files[0]||null);i.click();});}
+async function sha256Hex(buf){const h=await crypto.subtle.digest('SHA-256',buf);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('');}
+function stable(v){if(Array.isArray(v))return '['+v.map(stable).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}';return JSON.stringify(v);}
+const blobToDataURL=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(b);});
+const dataURLToBlob=async d=>(await fetch(d)).blob();
+const safeName=s=>s.replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim();
+
+/* ---------- base de données (IndexedDB) ---------- */
+let DB;
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('edl-app',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('kv');d.createObjectStore('edl',{keyPath:'id'});d.createObjectStore('photos',{keyPath:'id'});};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+function dbPut(store,val,key){return new Promise((res,rej)=>{const t=DB.transaction(store,'readwrite');const s=t.objectStore(store);key===undefined?s.put(val):s.put(val,key);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('écriture annulée'));});}
+function dbDel(store,key){return new Promise((res,rej)=>{const t=DB.transaction(store,'readwrite');t.objectStore(store).delete(key);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
+function dbGet(store,key){return new Promise((res,rej)=>{const r=DB.transaction(store).objectStore(store).get(key);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+function dbAll(store){return new Promise((res,rej)=>{const r=DB.transaction(store).objectStore(store).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function getCfg(){return (await dbGet('kv','cfg'))||{bailleurs:[],logements:[]};}
+
+/* ---------- état courant et enregistrement ---------- */
+let cur=null,saveT=null,form=null;
+const locked=()=>!cur||cur.statut==='signe';
+function save(){if(locked())return;cur.updatedAt=Date.now();clearTimeout(saveT);markSave('Enregistrement…');saveT=setTimeout(saveNow,300);}
+async function saveNow(){clearTimeout(saveT);saveT=null;if(!cur)return;try{await dbPut('edl',cur);markSave('Enregistré ✓');}catch(e){toast('Enregistrement impossible : '+(e&&e.name==='QuotaExceededError'?'mémoire du téléphone pleine':(e&&e.message)),6000);}}
+function markSave(t){const s=document.getElementById('savest');if(s)s.textContent=t;}
+async function loadEdl(id){if(cur&&cur.id===id)return cur;if(saveT)await saveNow();cur=await dbGet('edl',id)||null;return cur;}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)saveNow();});
+
+/* ---------- photos ---------- */
+const urlCache=new Map();
+async function photoURL(id){if(urlCache.has(id))return urlCache.get(id);const p=await dbGet('photos',id);if(!p)return '';const u=URL.createObjectURL(p.blob);urlCache.set(id,u);return u;}
+function hydrate(){document.querySelectorAll('img[data-ph]').forEach(async img=>{if(!img.src)img.src=await photoURL(img.dataset.ph);});}
+async function processPhoto(file,label){
+  const u=URL.createObjectURL(file);let img;try{img=await loadImg(u);}finally{URL.revokeObjectURL(u);}
+  let w=img.naturalWidth,h=img.naturalHeight;const max=1600;
+  if(Math.max(w,h)>max){const k=max/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k);}
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0,w,h);
+  cur.photoSeq=(cur.photoSeq||0)+1;const num='P'+cur.photoSeq;const now=new Date();
+  const txt=`${num} · ${label} · ${pad2(now.getDate())}/${pad2(now.getMonth()+1)}/${now.getFullYear()} ${hhmm(now)}`;
+  const fs=Math.max(16,Math.round(Math.min(w,h)*0.032));const bh=Math.round(fs*1.7);
+  x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,h-bh,w,bh);x.fillStyle='#fff';x.font=`600 ${fs}px sans-serif`;x.textBaseline='middle';x.fillText(txt,Math.round(fs*.5),h-bh/2,w-fs);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.72));
+  if(!blob)throw new Error('compression impossible');
+  const rec={id:uid(),edlId:cur.id,num,label,w,h,takenAt:now.toISOString(),blob};
+  await dbPut('photos',rec);return rec.id;
+}
+function photoBlock(path,label){
+  const ids=getPath(cur,path)||[];const ro=locked();
+  return `<div class="photos" data-path="${path}" data-label="${esc(label)}">${ids.map(id=>`<img data-ph="${id}" data-act="viewPh" data-id="${id}" data-path="${path}" alt="">`).join('')}${ro?'':`<label class="addph" title="Prendre une photo">📷<input type="file" accept="image/*" capture="environment" data-photo></label><label class="addph" title="Choisir dans la galerie">🖼️<input type="file" accept="image/*" multiple data-photo></label>`}</div>`;
+}
+function allPhotoIds(e){const ids=[...e.compteurs.elec.photos,...e.compteurs.eau.photos];e.pieces.forEach(pc=>{pc.elements.forEach(el=>ids.push(...el.photos));ids.push(...pc.photos);});return ids;}
+
+/* ---------- dictée ---------- */
+function dictate(ta,btn){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('Dictée indisponible ici : utilise le micro du clavier',3500);ta.focus();return;}
+  const r=new SR();r.lang='fr-FR';r.interimResults=false;r.maxAlternatives=1;btn.classList.add('rec');
+  r.onresult=e=>{let t=e.results[0][0].transcript.trim();if(!t)return;if(!ta.value.trim())t=t[0].toUpperCase()+t.slice(1);ta.value=(ta.value.trim()?ta.value.trim()+' ':'')+t;ta.dispatchEvent(new Event('input',{bubbles:true}));};
+  r.onerror=e=>toast(e.error==='network'?'Dictée : pas de réseau. Utilise le micro du clavier.':e.error==='not-allowed'?'Dictée : autorise le micro pour cette application.':e.error==='no-speech'?'Rien entendu, réessaie.':'Dictée : '+e.error,3500);
+  r.onend=()=>btn.classList.remove('rec');
+  try{r.start();}catch(_){btn.classList.remove('rec');}
+}
+
+/* ---------- navigation ---------- */
+let route={v:'home',p:{}};
+function go(v,p={},replace){route={v,p};history[replace?'replaceState':'pushState'](route,'');render();window.scrollTo(0,0);}
+window.addEventListener('popstate',e=>{route=e.state||{v:'home',p:{}};render();});
+async function render(keepScroll){const y=window.scrollY;const fn=VIEWS[route.v]||VIEWS.home;try{await fn(route.p||{});}catch(err){console.error(err);$v().innerHTML=`<div class="card">Erreur : ${esc(err.message)}</div>`;}hydrate();document.querySelectorAll('#view textarea').forEach(t=>{if(t.value)grow(t);});if(keepScroll)window.scrollTo(0,y);}
+function setTitle(t,back=true){document.getElementById('title').textContent=t;document.getElementById('back').hidden=!back;}
+
+/* ---------- logements ---------- */
+const bailleurOf=(cfg,id)=>cfg.bailleurs.find(b=>b.id===id)||{nom:'',immatriculation:'',adresse:'',representant:''};
+function piecesFrom(l){
+  let list;
+  if(Array.isArray(l.pieces)&&l.pieces.length)list=l.pieces.map(p=>({nom:p.nom||(MODELES[p.modele]||MODELES.autre).nom,modele:p.modele||'autre',elements:p.elements||(MODELES[p.modele]||MODELES.autre).el}));
+  else list=(TYPES[l.type]||TYPES.T2).map(k=>({nom:MODELES[k].nom,modele:k,elements:MODELES[k].el}));
+  const count={};list.filter(p=>p.modele==='chambre').length>1&&list.forEach(p=>{if(p.modele==='chambre'&&p.nom==='Chambre'){count.c=(count.c||0)+1;p.nom='Chambre '+count.c;}});
+  return list.map(p=>({id:uid(),nom:p.nom,modele:p.modele,obs:'',mobilier:'',photos:[],elements:p.elements.map(n=>({id:uid(),nom:n,etat:'',obs:'',photos:[]}))}));
+}
+const commune=a=>{const m=/\d{5}\s+([^,\n]+)/.exec(a||'');return m?m[1].trim():'';};
+async function newEdl(logId,type){
+  const cfg=await getCfg();const l=cfg.logements.find(x=>x.id===logId);if(!l)return;const b=bailleurOf(cfg,l.bailleur);
+  const e={id:uid(),logementId:l.id,createdAt:Date.now(),updatedAt:Date.now(),type,statut:'brouillon',
+    logement:{nom:l.nom,adresse:l.adresse,type:l.type||'',surface:l.surface||'',meuble:!!l.meuble},
+    bailleur:{nom:b.nom||'',immatriculation:b.immatriculation||'',adresse:b.adresse||'',representant:b.representant||''},
+    date:todayISO(),heureDebut:hhmm(),heureFin:'',lieu:commune(l.adresse),
+    locataires:[{prenom:'',nom:'',email:'',tel:''}],sortie:{nouvelleAdresse:'',dateEntree:''},
+    chauffage:l.chauffage||'',eauChaude:l.eauChaude||'',
+    compteurs:{elec:{prm:l.prm||'',index:'',indexHC:'',photos:[]},eau:{present:l.compteurEau===true?true:l.compteurEau===false?false:null,numero:'',index:'',photos:[]}},
+    cles:CLES.map(n=>({nom:n,nombre:'',obs:''})),pieces:piecesFrom(l),
+    commentaireBailleur:'',reservesLocataire:'',photoSeq:0,signatures:null,hash:null,lockedAt:null};
+  const pl=l.prochainLocataire;
+  if(type==='entree'&&pl){const arr=Array.isArray(pl)?pl:[pl];const ok=arr.filter(x=>x&&(x.nom||x.prenom));if(ok.length)e.locataires=ok.map(x=>({prenom:x.prenom||'',nom:x.nom||'',email:x.email||'',tel:x.tel||''}));}
+  if(type==='sortie'){
+    const ent=(await dbAll('edl')).filter(x=>x.logementId===l.id&&x.type==='entree'&&x.statut==='signe').sort((a,b)=>b.createdAt-a.createdAt)[0];
+    if(ent){
+      e.locataires=ent.locataires.map(x=>({...x}));e.sortie.dateEntree=ent.date;
+      e.pieces=ent.pieces.map(pc=>({id:uid(),nom:pc.nom,modele:pc.modele,obs:'',mobilier:'',photos:[],elements:pc.elements.map(el=>({id:uid(),nom:el.nom,etat:'',obs:'',photos:[],ref:{etat:el.etat,obs:el.obs}}))}));
+      e.cles=ent.cles.map(c=>({nom:c.nom,nombre:'',obs:'',ref:c.nombre}));
+      e.entreeId=ent.id;
+    }
+  }
+  await dbPut('edl',e);cur=e;
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  go('edl',{id:e.id},true);
+}
+async function updateLogementFromEdl(e){
+  const cfg=await getCfg();const l=cfg.logements.find(x=>x.id===e.logementId);if(!l)return;
+  if(!l.prm&&e.compteurs.elec.prm)l.prm=e.compteurs.elec.prm;
+  if(!l.chauffage&&e.chauffage)l.chauffage=e.chauffage;
+  if(!l.eauChaude&&e.eauChaude)l.eauChaude=e.eauChaude;
+  if(l.compteurEau==null&&e.compteurs.eau.present!=null)l.compteurEau=e.compteurs.eau.present;
+  if(e.type==='entree')delete l.prochainLocataire;
+  await dbPut('kv',cfg,'cfg');
+}
+
+/* ---------- contrôles ---------- */
+function problems(e){
+  const p=[];
+  if(!e.locataires.some(l=>(l.nom||'').trim()))p.push(['infos','Nom du locataire']);
+  if(!e.date)p.push(['infos',"Date de l'état des lieux"]);
+  if(!(e.bailleur.nom||'').trim())p.push(['infos','Nom du bailleur']);
+  if(!(e.bailleur.adresse||'').trim())p.push(['infos','Adresse (siège) du bailleur']);
+  if(e.type==='sortie'){if(!(e.sortie.nouvelleAdresse||'').trim())p.push(['infos','Nouvelle adresse du locataire']);if(!e.sortie.dateEntree)p.push(['infos',"Date de l'état des lieux d'entrée"]);}
+  if(!String(e.compteurs.elec.index).trim())p.push(['compteurs','Index du compteur électrique']);
+  if(e.compteurs.eau.present===null)p.push(['compteurs',"Compteur d'eau : indiquer s'il existe"]);
+  else if(e.compteurs.eau.present&&!String(e.compteurs.eau.index).trim())p.push(['compteurs',"Index du compteur d'eau"]);
+  if(!e.cles.some(c=>Number(c.nombre)>0))p.push(['cles','Nombre de clés remises']);
+  e.pieces.forEach((pc,i)=>{const n=pc.elements.filter(x=>!x.etat).length;if(n)p.push(['piece:'+i,`${pc.nom} : ${n} élément${n>1?'s':''} sans état`]);});
+  if(!e.pieces.length)p.push(['edl','Aucune pièce']);
+  return p;
+}
+
+/* ---------- vues ---------- */
+const VIEWS={};
+VIEWS.home=async()=>{
+  setTitle('États des lieux',false);cur=null;
+  const cfg=await getCfg();const edls=await dbAll('edl');
+  if(!cfg.logements.length){
+    $v().innerHTML=`<div class="card"><b>Bienvenue</b><p class="hint">Aucun logement n'est encore chargé. Ouvre le fichier privé <b>logements.json</b> (rangé dans OneDrive) pour charger tes logements, ou ajoute un logement à la main.</p><button class="btn primary" data-act="importCfg">Ouvrir le fichier des logements</button><button class="btn" data-act="newLogement">Ajouter un logement</button><button class="btn" data-act="restore">Restaurer une sauvegarde</button></div>`;return;
+  }
+  const drafts=edls.filter(e=>e.statut!=='signe').sort((a,b)=>b.updatedAt-a.updatedAt);
+  const groups={};cfg.logements.forEach(l=>{const g=bailleurOf(cfg,l.bailleur).nom||l.groupe||'Autres';(groups[g]=groups[g]||[]).push(l);});
+  let h='';
+  if(drafts.length)h+=`<h2>En cours</h2>`+drafts.map(e=>`<button class="row" data-act="openEdl" data-id="${e.id}"><span class="m"><b>${e.type==='sortie'?'Sortie':'Entrée'} · ${esc(e.logement.nom)}</b><small>${esc(names(e)||'Locataire à saisir')} · ${fr(e.date)}</small></span><span class="badge warn">Brouillon</span></button>`).join('');
+  for(const g of Object.keys(groups)){
+    h+=`<h2>${esc(g)}</h2><div class="rows2">`;
+    h+=groups[g].map(l=>{const last=edls.filter(e=>e.logementId===l.id&&e.statut==='signe').sort((a,b)=>b.createdAt-a.createdAt)[0];
+      return `<button class="row" data-act="openLogement" data-id="${l.id}"><span class="m"><b>${esc(l.nom)}</b><small>${esc(l.adresse)}</small></span>${last?`<span class="badge ok">${last.type==='sortie'?'Sortie':'Entrée'} ${fr(last.date)}</span>`:''}<span>›</span></button>`;}).join('')+'</div>';
+  }
+  $v().innerHTML=h;
+};
+VIEWS.logement=async p=>{
+  const cfg=await getCfg();const l=cfg.logements.find(x=>x.id===p.id);if(!l){go('home',{},true);return;}
+  const b=bailleurOf(cfg,l.bailleur);setTitle(l.nom);
+  const list=(await dbAll('edl')).filter(e=>e.logementId===l.id).sort((a,b)=>b.createdAt-a.createdAt);
+  const av=[l.aVerifier,b.aVerifier].filter(Boolean);
+  $v().innerHTML=`<div class="card"><b>${esc(l.nom)}</b><div class="hint">${esc(l.adresse)}</div><div class="hint">${esc([l.type,l.surface,l.meuble?'meublé':'non meublé'].filter(Boolean).join(' · '))}</div><div class="hint">Bailleur : ${esc(b.nom||'à préciser')}</div>${av.length?`<div class="warnbox">À vérifier : ${esc(av.join(' ; '))}</div>`:''}</div>
+  <button class="btn primary" data-act="newEdl" data-id="${l.id}" data-t="entree">Nouvel état des lieux d'entrée</button>
+  <button class="btn" data-act="newEdl" data-id="${l.id}" data-t="sortie">Nouvel état des lieux de sortie</button>
+  <button class="btn" data-act="editLogement" data-id="${l.id}">Modifier les informations du logement</button>
+  <h2>Historique</h2>${list.length?list.map(e=>`<button class="row" data-act="openEdl" data-id="${e.id}"><span class="m"><b>${e.type==='sortie'?'Sortie':'Entrée'} du ${fr(e.date)}</b><small>${esc(names(e)||'—')}</small></span><span class="badge ${e.statut==='signe'?'ok':'warn'}">${e.statut==='signe'?'Signé':'Brouillon'}</span></button>`).join(''):'<p class="hint">Aucun état des lieux fait avec l\'application pour ce logement.</p>'}`;
+};
+VIEWS.logEdit=async p=>{
+  const cfg=await getCfg();
+  if(!form||form._id!==(p.id||'new')){const l=p.id?cfg.logements.find(x=>x.id===p.id):null;form=JSON.parse(JSON.stringify(l||{nom:'',adresse:'',type:'T2',surface:'',meuble:false,bailleur:cfg.bailleurs[0]?cfg.bailleurs[0].id:'',chauffage:'',eauChaude:'',compteurEau:null,prm:''}));form._id=p.id||'new';
+    if(!form.prochainLocataire||Array.isArray(form.prochainLocataire))form.prochainLocataire=Object.assign({prenom:'',nom:'',email:'',tel:''},Array.isArray(form.prochainLocataire)?form.prochainLocataire[0]:{});}
+  setTitle(p.id?'Modifier le logement':'Nouveau logement');const f=form;
+  const opt=(v,t,s)=>`<option value="${esc(v)}"${s?' selected':''}>${esc(t)}</option>`;
+  $v().innerHTML=`<div class="card"><label>Nom court</label><input data-scope="form" data-bind="nom" value="${esc(f.nom)}" placeholder="ex : Studio 5E">
+  <label>Adresse complète</label><textarea data-scope="form" data-bind="adresse">${esc(f.adresse)}</textarea>
+  <label>Bailleur</label><select data-scope="form" data-bind="bailleur">${cfg.bailleurs.map(b=>opt(b.id,b.nom,b.id===f.bailleur)).join('')}${opt('','Autre (à saisir dans l\'état des lieux)',!f.bailleur)}</select>
+  <div class="grid2"><div><label>Type</label><select data-scope="form" data-bind="type">${Object.keys(TYPES).map(t=>opt(t,t,t===f.type)).join('')}</select></div><div><label>Surface</label><input data-scope="form" data-bind="surface" value="${esc(f.surface)}"></div></div>
+  <label class="check" style="margin-top:12px"><input type="checkbox" data-scope="form" data-bind="meuble" ${f.meuble?'checked':''}><span>Logement meublé</span></label>
+  <label>Chauffage</label><input data-scope="form" data-bind="chauffage" value="${esc(f.chauffage)}" placeholder="ex : électrique, individuel">
+  <label>Eau chaude</label><input data-scope="form" data-bind="eauChaude" value="${esc(f.eauChaude)}" placeholder="ex : ballon électrique, individuel">
+  <label>Numéro PRM du Linky</label><input inputmode="numeric" data-scope="form" data-bind="prm" value="${esc(f.prm)}">
+  <p class="hint">Les pièces se modifient directement dans l'état des lieux.</p></div>
+  <h2>Prochain locataire (prérempli à l'entrée)</h2><div class="card"><div class="grid2"><div><label>Prénom</label><input data-scope="form" data-bind="prochainLocataire.prenom" value="${esc(f.prochainLocataire.prenom)}"></div><div><label>Nom</label><input data-scope="form" data-bind="prochainLocataire.nom" value="${esc(f.prochainLocataire.nom)}"></div></div>
+  <label>E-mail</label><input type="email" data-scope="form" data-bind="prochainLocataire.email" value="${esc(f.prochainLocataire.email)}"><label>Téléphone</label><input type="tel" data-scope="form" data-bind="prochainLocataire.tel" value="${esc(f.prochainLocataire.tel)}">
+  <p class="hint">Effacé automatiquement une fois son état des lieux d'entrée signé.</p></div>
+  <button class="btn primary" data-act="saveLogement">Enregistrer</button>`;
+};
+VIEWS.edl=async p=>{
+  await loadEdl(p.id);if(!cur){go('home',{},true);return;}const e=cur;
+  setTitle(`${e.type==='sortie'?'Sortie':'Entrée'} · ${e.logement.nom}`);
+  if(e.statut==='signe')return viewLocked(e);
+  const pr=problems(e);const has=k=>pr.some(x=>x[0]===k);
+  const badge=k=>has(k)?'<span class="badge warn">À compléter</span>':'<span class="badge ok">OK</span>';
+  const row=(act,v,title,sub,b,i)=>`<button class="row" data-act="${act}" data-v="${v}"${i!=null?` data-i="${i}"`:''}><span class="m"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${b}<span>›</span></button>`;
+  $v().innerHTML=`<div class="save" id="savest"></div>
+  <h2>Avant la visite</h2>${row('sec','sec_infos','Informations et locataire(s)',names(e)||'Locataire à saisir',badge('infos'))}
+  <h2>Pendant la visite</h2>${row('sec','sec_compteurs','Compteurs',e.compteurs.elec.index?`Électricité : ${e.compteurs.elec.index} kWh`:'',badge('compteurs'))}${row('sec','sec_cles','Clés et accès','',badge('cles'))}
+  ${e.pieces.map((pc,i)=>{const d=pc.elements.filter(x=>x.etat).length,t=pc.elements.length;return row('sec','sec_piece',pc.nom,'',`<span class="badge ${d===t?'ok':'warn'}">${d}/${t}</span>`,i);}).join('')}
+  <div class="card"><label>Ajouter une pièce</label><div class="chips">${QUICK.map(k=>`<button class="chip" data-act="addPiece" data-k="${k}">+ ${esc(MODELES[k].nom)}</button>`).join('')}</div></div>
+  ${row('sec','sec_comment','Commentaires du bailleur',e.commentaireBailleur?'Rempli':'Facultatif','')}
+  <button class="btn primary" data-act="go" data-v="check">Vérifier avant la signature</button>
+  <button class="btn danger" data-act="delEdl">Supprimer ce brouillon</button>`;
+};
+VIEWS.sec_infos=async p=>{
+  await loadEdl(p.id);const e=cur;setTitle('Informations');
+  const segT=['entree','sortie'].map(t=>`<button class="${e.type===t?'on':''}" data-act="setType" data-v="${t}">${t==='entree'?'Entrée':'Sortie'}</button>`).join('');
+  $v().innerHTML=`<div class="save" id="savest"></div>
+  <div class="card"><label>Type</label><div class="seg">${segT}</div>
+  <div class="grid2"><div><label>Date</label><input type="date" data-bind="date" value="${esc(e.date)}"></div><div><label>Heure de début</label><input type="time" data-bind="heureDebut" value="${esc(e.heureDebut)}"></div></div>
+  ${e.type==='sortie'?`<label>Date de l'état des lieux d'entrée</label><input type="date" data-bind="sortie.dateEntree" value="${esc(e.sortie.dateEntree)}"><label>Nouvelle adresse du locataire (obligatoire)</label><div class="obs"><textarea data-bind="sortie.nouvelleAdresse">${esc(e.sortie.nouvelleAdresse)}</textarea><button class="mic" data-act="mic">🎤</button></div>`:''}</div>
+  <h2>Locataire(s)</h2>${e.locataires.map((l,i)=>`<div class="card"><div class="grid2"><div><label>Prénom</label><input data-bind="locataires.${i}.prenom" value="${esc(l.prenom)}" autocomplete="off"></div><div><label>Nom</label><input data-bind="locataires.${i}.nom" value="${esc(l.nom)}" autocomplete="off"></div></div><label>E-mail (envoi du PDF)</label><input type="email" data-bind="locataires.${i}.email" value="${esc(l.email)}"><label>Téléphone</label><input type="tel" data-bind="locataires.${i}.tel" value="${esc(l.tel)}">${e.locataires.length>1?`<button class="btn small danger" data-act="delLoc" data-i="${i}">Retirer ce locataire</button>`:''}</div>`).join('')}
+  <button class="btn" data-act="addLoc">+ Ajouter un locataire</button>
+  <h2>Logement</h2><div class="card"><label>Logement</label><input data-bind="logement.nom" value="${esc(e.logement.nom)}"><label>Adresse</label><textarea data-bind="logement.adresse">${esc(e.logement.adresse)}</textarea><div class="grid2"><div><label>Type</label><input data-bind="logement.type" value="${esc(e.logement.type)}"></div><div><label>Surface</label><input data-bind="logement.surface" value="${esc(e.logement.surface)}"></div></div><label>Chauffage</label><input data-bind="chauffage" value="${esc(e.chauffage)}" placeholder="ex : électrique, individuel"><label>Eau chaude</label><input data-bind="eauChaude" value="${esc(e.eauChaude)}" placeholder="ex : ballon électrique, individuel"></div>
+  <h2>Bailleur</h2><div class="card"><label>Nom</label><input data-bind="bailleur.nom" value="${esc(e.bailleur.nom)}"><label>Immatriculation</label><input data-bind="bailleur.immatriculation" value="${esc(e.bailleur.immatriculation)}"><label>Adresse ou siège</label><input data-bind="bailleur.adresse" value="${esc(e.bailleur.adresse)}"><label>Représenté par</label><input data-bind="bailleur.representant" value="${esc(e.bailleur.representant)}"></div>
+  <button class="btn primary" data-act="back">Terminé</button>`;
+};
+VIEWS.sec_compteurs=async p=>{
+  await loadEdl(p.id);const c=cur.compteurs;setTitle('Compteurs');
+  $v().innerHTML=`<div class="save" id="savest"></div>
+  <div class="card"><b>Électricité (Linky)</b><p class="hint">Les touches + et − du Linky font défiler les index puis le numéro de point de livraison (PRM). Photographie chaque écran utile.</p>
+  <label>Numéro PRM (14 chiffres)</label><input inputmode="numeric" data-bind="compteurs.elec.prm" value="${esc(c.elec.prm)}">
+  <div class="grid2"><div><label>Index total ou heures pleines (kWh)</label><input inputmode="numeric" data-bind="compteurs.elec.index" value="${esc(c.elec.index)}"></div><div><label>Heures creuses (kWh), si option</label><input inputmode="numeric" data-bind="compteurs.elec.indexHC" value="${esc(c.elec.indexHC)}"></div></div>
+  ${photoBlock('compteurs.elec.photos','Compteur électrique')}</div>
+  <div class="card"><b>Eau</b><label>Le logement a-t-il son propre compteur d'eau ?</label><div class="seg"><button class="${c.eau.present===true?'on':''}" data-act="eauPresent" data-v="1">Oui</button><button class="${c.eau.present===false?'on':''}" data-act="eauPresent" data-v="0">Non</button></div>
+  ${c.eau.present===true?`<div class="grid2"><div><label>N° du compteur</label><input data-bind="compteurs.eau.numero" value="${esc(c.eau.numero)}"></div><div><label>Index (m³)</label><input inputmode="decimal" data-bind="compteurs.eau.index" value="${esc(c.eau.index)}"></div></div>${photoBlock('compteurs.eau.photos',"Compteur d'eau")}`:c.eau.present===false?'<p class="hint">Sans objet : pas de compteur individuel d\'eau.</p>':''}</div>
+  <button class="btn primary" data-act="back">Terminé</button>`;
+};
+VIEWS.sec_cles=async p=>{
+  await loadEdl(p.id);setTitle('Clés et accès');const sortie=cur.type==='sortie';
+  $v().innerHTML=`<div class="save" id="savest"></div><p class="hint">Indique le nombre remis ${sortie?'(rendu)':''} pour chaque accès. Laisse vide ce qui n'existe pas.</p>
+  ${cur.cles.map((k,i)=>`<div class="card"><div class="elhead"><input data-bind="cles.${i}.nom" value="${esc(k.nom)}"><button class="x" data-act="delCle" data-i="${i}">×</button></div>${sortie&&k.ref?`<div class="ref">Entrée : ${esc(k.ref)}</div>`:''}<div class="grid2"><div><label>Nombre</label><input inputmode="numeric" data-bind="cles.${i}.nombre" value="${esc(k.nombre)}"></div><div><label>Observations</label><input data-bind="cles.${i}.obs" value="${esc(k.obs)}"></div></div></div>`).join('')}
+  <button class="btn" data-act="addCle">+ Ajouter un accès (télécommande, cave…)</button><button class="btn primary" data-act="back">Terminé</button>`;
+};
+function elCard(i,j,el,sortie){
+  const path=`pieces.${i}.elements.${j}`;
+  return `<div class="el ${el.etat?'done':''}"><div class="elhead"><input data-bind="${path}.nom" value="${esc(el.nom)}"><button class="x" data-act="delEl" data-pi="${i}" data-ei="${j}" aria-label="Supprimer l'élément">×</button></div>
+  ${sortie&&el.ref?`<div class="ref">Entrée : ${esc(el.ref.etat||'–')}${el.ref.obs?' · '+esc(el.ref.obs):''}</div>`:''}
+  <div class="seg">${ETATS.map(s=>`<button class="${el.etat===s?'on':''}" data-act="etat" data-pi="${i}" data-ei="${j}" data-v="${s}">${s}</button>`).join('')}</div>
+  <div class="obs"><textarea rows="1" data-bind="${path}.obs" placeholder="Remarque (ou dicte avec le micro)">${esc(el.obs)}</textarea><button class="mic" data-act="mic" aria-label="Dicter">🎤</button></div>
+  ${photoBlock(path+'.photos',`${cur.pieces[i].nom} – ${el.nom}`)}</div>`;
+}
+VIEWS.sec_piece=async p=>{
+  await loadEdl(p.id);const i=Number(p.i);const pc=cur.pieces[i];if(!pc){history.back();return;}
+  setTitle(pc.nom);const sortie=cur.type==='sortie';const d=pc.elements.filter(x=>x.etat).length;
+  $v().innerHTML=`<div class="save" id="savest"></div>
+  <div class="card"><label>Nom de la pièce</label><input data-bind="pieces.${i}.nom" value="${esc(pc.nom)}"><p class="hint" style="margin-bottom:0">TB très bon · B bon · M moyen · MV mauvais · Absent. Touche à nouveau un état pour l'effacer. <b id="cnt">${d}/${pc.elements.length} renseignés</b></p></div>
+  <div class="els">${pc.elements.map((el,j)=>elCard(i,j,el,sortie)).join('')}</div><div style="height:10px"></div>
+  <div class="card"><label>Ajouter un élément</label><div class="obs"><input id="newEl" placeholder="ex : Climatisation, Placard"><button class="mic" data-act="addEl" data-pi="${i}" aria-label="Ajouter">＋</button></div></div>
+  <button class="btn ok" data-act="restBon" data-pi="${i}">Tout le reste de la pièce est bon</button>
+  <h2>Pièce entière</h2><div class="card"><label>Observations générales</label><div class="obs"><textarea data-bind="pieces.${i}.obs">${esc(pc.obs)}</textarea><button class="mic" data-act="mic">🎤</button></div>
+  ${cur.logement.meuble?`<label>Mobilier de la pièce (meublé) : élément et état</label><div class="obs"><textarea data-bind="pieces.${i}.mobilier" placeholder="ex : lit 140 et matelas (B), 2 chaises (M)">${esc(pc.mobilier)}</textarea><button class="mic" data-act="mic">🎤</button></div>`:''}
+  <label>Photos d'ensemble</label>${photoBlock(`pieces.${i}.photos`,`${pc.nom} – vue d'ensemble`)}</div>
+  ${i+1<cur.pieces.length?`<button class="btn primary" data-act="sec" data-v="sec_piece" data-i="${i+1}" data-replace="1">Pièce suivante : ${esc(cur.pieces[i+1].nom)} ›</button>`:`<button class="btn primary" data-act="back">Retour au sommaire</button>`}
+  <button class="btn danger" data-act="delPiece" data-pi="${i}">Supprimer cette pièce</button>`;
+};
+VIEWS.sec_comment=async p=>{
+  await loadEdl(p.id);setTitle('Commentaires');
+  $v().innerHTML=`<div class="save" id="savest"></div><div class="card"><label>Commentaires du bailleur (facultatif)</label><div class="obs"><textarea data-bind="commentaireBailleur" style="min-height:120px">${esc(cur.commentaireBailleur)}</textarea><button class="mic" data-act="mic">🎤</button></div></div><button class="btn primary" data-act="back">Terminé</button>`;
+};
+VIEWS.check=async p=>{
+  await loadEdl(p.id);setTitle('Vérification');const pr=problems(cur);
+  $v().innerHTML=pr.length?`<div class="card"><b>Il reste ${pr.length} point${pr.length>1?'s':''} à compléter avant la signature</b>${pr.map(x=>`<div class="prob"><span>${esc(x[1])}</span><button class="btn small" data-act="goProb" data-k="${x[0]}">Ouvrir</button></div>`).join('')}</div><p class="hint">Un élément qui n'existe pas se supprime avec × ou se marque « Absent ».</p>`
+  :`<div class="card"><b>Tout est renseigné.</b><p class="hint">Étape suivante : le locataire relit l'état des lieux sur ton écran et note ses réserves s'il en a, puis vous signez.</p><button class="btn primary" data-act="go" data-v="relecture">Relecture avec le locataire</button></div>`;
+};
+function summaryHTML(e){
+  const c=e.compteurs;const ph=n=>n?` <span class="hint">(${n} photo${n>1?'s':''})</span>`:'';
+  return `<div class="card"><b>${e.type==='sortie'?'État des lieux de sortie':"État des lieux d'entrée"}</b><div class="hint">${esc(e.logement.nom)} – ${esc(e.logement.adresse)}</div>
+  <div>Le ${fr(e.date)}, début ${esc(e.heureDebut)}${e.heureFin?', fin '+esc(e.heureFin):''}</div><div>Bailleur : ${esc(e.bailleur.nom)}${e.bailleur.representant?', '+repr(e.bailleur)+esc(e.bailleur.representant):''}</div><div>Locataire(s) : ${esc(names(e))}</div>
+  ${e.type==='sortie'?`<div>État des lieux d'entrée du ${fr(e.sortie.dateEntree)}</div><div>Nouvelle adresse : ${esc(e.sortie.nouvelleAdresse)}</div>`:''}<div>Chauffage : ${esc(e.chauffage||'—')} · Eau chaude : ${esc(e.eauChaude||'—')}</div></div>
+  <div class="card"><b>Compteurs</b><table class="sum"><tr><td>Électricité</td><td>PRM ${esc(c.elec.prm||'—')}<br>Index ${esc(c.elec.index)} kWh${c.elec.indexHC?` · HC ${esc(c.elec.indexHC)} kWh`:''}${ph(c.elec.photos.length)}</td></tr><tr><td>Eau</td><td>${c.eau.present?`N° ${esc(c.eau.numero||'—')} · index ${esc(c.eau.index)} m³${ph(c.eau.photos.length)}`:'Pas de compteur individuel'}</td></tr></table></div>
+  <div class="card"><b>Clés et accès</b><table class="sum">${e.cles.filter(k=>k.nombre||k.obs).map(k=>`<tr><td>${esc(k.nom)}</td><td><b>${esc(k.nombre)}</b></td><td>${esc(k.obs)}</td></tr>`).join('')}</table></div>
+  ${e.pieces.map(pc=>`<div class="card"><b>${esc(pc.nom)}</b><table class="sum">${pc.elements.map(el=>`<tr><td>${esc(el.nom)}</td><td><b>${esc(el.etat)}</b></td><td>${esc(el.obs)}${ph(el.photos.length)}</td></tr>`).join('')}</table>${pc.obs?`<p>${esc(pc.obs)}</p>`:''}${pc.mobilier?`<p><b>Mobilier :</b> ${esc(pc.mobilier)}</p>`:''}${pc.photos.length?`<p class="hint">${pc.photos.length} photo(s) d'ensemble</p>`:''}</div>`).join('')}
+  ${e.commentaireBailleur?`<div class="card"><b>Commentaires du bailleur</b><p>${esc(e.commentaireBailleur)}</p></div>`:''}`;
+}
+VIEWS.relecture=async p=>{
+  await loadEdl(p.id);setTitle('Relecture');const ro=locked();
+  $v().innerHTML=`<div class="save" id="savest"></div>${ro?'':'<div class="card info"><b>À montrer au locataire.</b> Il relit tout, puis note ses réserves en bas s\'il en a.</div>'}${summaryHTML(cur)}
+  ${ro?`<div class="card"><b>Réserves du locataire</b><p>${esc(cur.reservesLocataire||'Aucune')}</p></div>`:`<div class="card"><label>Réserves ou remarques du locataire</label><div class="obs"><textarea data-bind="reservesLocataire" placeholder="Vide = aucune réserve">${esc(cur.reservesLocataire)}</textarea><button class="mic" data-act="mic">🎤</button></div></div><button class="btn primary" data-act="go" data-v="signatures">Passer aux signatures</button>`}`;
+};
+let SIGNERS=[];
+VIEWS.signatures=async p=>{
+  await loadEdl(p.id);if(locked()){go('edl',{id:cur.id},true);return;}
+  if(problems(cur).length){go('check',{id:cur.id},true);return;}
+  setTitle('Signatures');cur.sigDraft=cur.sigDraft||{};
+  const b=cur.bailleur;
+  SIGNERS=[{k:'bailleur',role:'Le bailleur',nom:b.representant?`${b.nom}, ${repr(b)}${b.representant}`:b.nom},...cur.locataires.filter(l=>(l.nom||l.prenom).trim()).map((l,i)=>({k:'loc'+i,role:'Le locataire',nom:`${l.prenom} ${l.nom}`.trim()}))];
+  $v().innerHTML=`<div class="save" id="savest"></div><div class="card"><label>Fait à</label><input data-bind="lieu" value="${esc(cur.lieu)}"><p class="hint">Le ${fr(cur.date)}. L'heure de fin est ajoutée automatiquement à la signature.</p>
+  <label class="check"><input type="checkbox" id="accord"><span>Les parties ont relu ensemble cet état des lieux. Elles acceptent de l'établir sous forme électronique et de le signer sur cet écran ; chacune en recevra un exemplaire en PDF.</span></label></div>
+  <div class="sigs">${SIGNERS.map(s=>`<div class="card"><b>${esc(s.role)}</b><div class="hint">${esc(s.nom)} – « lu et approuvé »</div><canvas class="sig" data-k="${s.k}"></canvas><button class="btn small" data-act="clearSig" data-k="${s.k}">Effacer</button></div>`).join('')}</div>
+  <button class="btn ok" data-act="lock">Signer et verrouiller</button>`;
+  setTimeout(()=>document.querySelectorAll('canvas.sig').forEach(setupSig),30);
+};
+function setupSig(c){
+  const r=c.getBoundingClientRect();const dpr=window.devicePixelRatio||1;c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);
+  const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.lineWidth=2.4;x.lineCap='round';x.lineJoin='round';x.strokeStyle=x.fillStyle='#0b1f44';
+  const k=c.dataset.k;const d=cur.sigDraft[k];if(d)loadImg(d.img).then(i=>x.drawImage(i,0,0,r.width,r.height));
+  let drawing=false,last=null;
+  const pos=ev=>{const b=c.getBoundingClientRect();return [ev.clientX-b.left,ev.clientY-b.top];};
+  c.onpointerdown=ev=>{ev.preventDefault();try{c.setPointerCapture(ev.pointerId);}catch(_){}drawing=true;last=pos(ev);x.beginPath();x.arc(last[0],last[1],1.2,0,7);x.fill();};
+  c.onpointermove=ev=>{if(!drawing)return;const pt=pos(ev);x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(pt[0],pt[1]);x.stroke();last=pt;};
+  c.onpointerup=c.onpointercancel=()=>{if(!drawing)return;drawing=false;const prev=cur.sigDraft[k];cur.sigDraft[k]={img:c.toDataURL('image/png'),strokes:(prev?prev.strokes:0)+1,w:r.width,h:r.height};save();};
+}
+async function viewLocked(e){
+  const mails=e.locataires.map(l=>l.email).filter(Boolean).join(', ');
+  $v().innerHTML=`<div class="card" style="border-left:5px solid var(--ok)"><b>Signé et verrouillé</b><div class="hint">Le ${frDT(e.lockedAt)}, à ${esc(e.lieu)}. Locataire(s) : ${esc(names(e))}</div>
+  <label>Empreinte du contenu (SHA-256)</label><div class="hash">${esc(e.hash)}</div>${e.pdfHash?`<label>Empreinte du fichier PDF</label><div class="hash">${esc(e.pdfHash)}</div>`:''}</div>
+  <button class="btn primary" data-act="sharePdf">Envoyer le PDF (mail, WhatsApp…)</button>
+  <p class="hint">Envoie-le tout de suite au locataire${mails?' ('+esc(mails)+')':''} et à toi-même : chaque partie doit recevoir son exemplaire au moment de la signature, et le mail en garde la date.</p>
+  <button class="btn" data-act="dlPdf">Enregistrer le PDF sur le téléphone</button>
+  <button class="btn" data-act="go" data-v="relecture">Revoir le contenu</button>
+  <button class="btn" data-act="verify">Vérifier que rien n'a été modifié</button>
+  <button class="btn" data-act="backupNow">Sauvegarder toutes les données</button>`;
+}
+VIEWS.settings=async()=>{
+  setTitle('Réglages');const cfg=await getCfg();const last=await dbGet('kv','lastBackup');
+  let est='';if(navigator.storage&&navigator.storage.estimate){const s=await navigator.storage.estimate();est=`${(s.usage/1048576).toFixed(1)} Mo utilisés sur ce téléphone`;}
+  const pers=navigator.storage&&navigator.storage.persisted?await navigator.storage.persisted():false;
+  const th=document.documentElement.dataset.theme;
+  $v().innerHTML=`<div class="card"><b>Affichage</b><div class="seg">${[['dark','Sombre'],['light','Clair'],['auto','Automatique']].map(([v,t])=>`<button class="${th===v?'on':''}" data-act="theme" data-t="${v}">${t}</button>`).join('')}</div><p class="hint">Le thème clair se lit mieux en plein soleil. « Automatique » suit le réglage du téléphone.</p></div>
+  <div class="card"><b>Logements</b><p class="hint">${cfg.logements.length} logement(s) chargé(s).</p><button class="btn" data-act="importCfg">Ouvrir un fichier de logements</button><button class="btn" data-act="newLogement">Ajouter un logement à la main</button></div>
+  <div class="card"><b>Sauvegarde</b><p class="hint">Les données sont enregistrées uniquement dans ce téléphone. Dernière sauvegarde : ${last?frDT(last):'jamais'}. Range le fichier dans OneDrive.</p><button class="btn primary" data-act="backupNow">Créer une sauvegarde</button><button class="btn" data-act="restore">Restaurer une sauvegarde</button></div>
+  <div class="card"><b>Stockage</b><p class="hint">${esc(est)}. Protection contre l'effacement automatique : ${pers?'activée':'non activée'}.</p>${pers?'':'<button class="btn" data-act="persist">Activer la protection</button>'}</div>
+  <p class="hint">Version ${APPV}. Dictée : ${(window.SpeechRecognition||window.webkitSpeechRecognition)?'disponible (nécessite le réseau)':'indisponible, utilise le micro du clavier'}.</p>`;
+};
+
+/* ---------- PDF ---------- */
+const PDF_OK=new Set('‘’“”–—…€œŒ•«»'.split(''));
+const pdfSafe=s=>String(s??'').normalize('NFC').replace(/\r/g,'').split('').map(c=>(c==='\n'||c.charCodeAt(0)<256||PDF_OK.has(c))?c:'?').join('');
+async function thumb(p,max=720,q=0.6){const u=URL.createObjectURL(p.blob);try{const img=await loadImg(u);let w=img.naturalWidth,h=img.naturalHeight;const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);return {data:c.toDataURL('image/jpeg',q),w,h};}finally{URL.revokeObjectURL(u);}}
+async function buildPdf(e){
+  if(!window.jspdf)throw new Error("module PDF non chargé : ouvre l'application une fois avec internet");
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4',compress:true});
+  if(e.lockedAt){try{doc.setCreationDate(new Date(e.lockedAt));}catch(_){}if(e.hash){try{doc.setFileId(e.hash.slice(0,32).toUpperCase());}catch(_){}}}
+  const isS=e.type==='sortie';const S=pdfSafe;
+  doc.setProperties({title:S(`État des lieux ${isS?'de sortie':"d'entrée"} – ${e.logement.nom} – ${fr(e.date)}`)});
+  const W=210,H=297,M=14,CW=W-2*M,BOT=H-18;let y=M;
+  const font=(sz,b)=>{doc.setFont('helvetica',b?'bold':'normal');doc.setFontSize(sz);doc.setTextColor(20,24,30);};
+  const wrap=(s,w)=>doc.splitTextToSize(S(s),w);
+  const newPage=()=>{doc.addPage();y=M;};
+  const need=h=>{if(y+h>BOT)newPage();};
+  const para=(s,sz=8.6,b=false,gap=1.6)=>{font(sz,b);const lh=sz*0.42;for(const l of wrap(s,CW)){need(lh);doc.text(l,M,y+lh*0.82);y+=lh;}y+=gap;};
+  const heading=t=>{need(12);y+=2;font(10.5,true);doc.text(S(t),M,y+4);y+=7;};
+  const table=(head,rows,ws)=>{
+    const pad=1.2,lh=3.6;
+    const draw=(cells,hd)=>{
+      font(8.6,hd);const span=!Array.isArray(cells);
+      const ls=span?[wrap(cells.span,CW-2*pad)]:cells.map((c,i)=>wrap(c,ws[i]-2*pad));
+      const h=Math.max(1,...ls.map(l=>l.length))*lh+2*pad;
+      if(y+h>BOT&&y>M+1){newPage();if(!hd)draw(head,true);font(8.6,hd);}
+      if(hd){doc.setFillColor(232,236,242);doc.rect(M,y,CW,h,'F');}
+      doc.setDrawColor(150);doc.setLineWidth(0.2);
+      if(span){doc.rect(M,y,CW,h);doc.text(ls[0],M+pad,y+pad+2.6);}
+      else{let x=M;ls.forEach((l,i)=>{doc.rect(x,y,ws[i],h);doc.text(l,x+pad,y+pad+2.6);x+=ws[i];});}
+      y+=h;
+    };
+    need(16);draw(head,true);rows.forEach(r=>draw(r,false));y+=3;
+  };
+  const PH=new Map();for(const id of allPhotoIds(e)){const p=await dbGet('photos',id);if(p)PH.set(id,p);}
+  const refs=ids=>(ids||[]).map(id=>PH.get(id)&&PH.get(id).num).filter(Boolean).join(', ');
+  // titre
+  font(15,true);doc.text(S(isS?'ÉTAT DES LIEUX DE SORTIE':"ÉTAT DES LIEUX D'ENTRÉE"),M,y+5);y+=8.5;
+  font(9.5,false);for(const l of wrap(`${e.logement.nom}${e.logement.type?' ('+e.logement.type+')':''}${e.logement.surface?', '+e.logement.surface:''} – ${e.logement.adresse}`,CW)){doc.text(l,M,y+3.4);y+=4.2;}
+  doc.setDrawColor(20);doc.setLineWidth(0.6);doc.line(M,y+1,W-M,y+1);doc.setLineWidth(0.2);y+=4;
+  const b=e.bailleur;
+  const L=[b.nom+(b.immatriculation?' ('+b.immatriculation+')':''),b.adresse,b.representant?repr(b)+b.representant:''].filter(Boolean).join('\n');
+  const R=e.locataires.filter(l=>(l.nom||l.prenom).trim()).map(l=>`${l.prenom} ${l.nom}`.trim()+(l.email?' – '+l.email:'')).join('\n')+(isS?'\nNouvelle adresse : '+e.sortie.nouvelleAdresse:'');
+  table(['Bailleur','Locataire(s)'],[[L,R]],[CW/2,CW/2]);
+  para(`Établi le ${fr(e.date)}, de ${e.heureDebut||'—'} à ${e.heureFin||'—'}, à ${e.lieu||'—'}.${isS?` État des lieux d'entrée du ${fr(e.sortie.dateEntree)}.`:''}`,9);
+  const c=e.compteurs;
+  table(['Compteurs','Numéro / PRM','Index relevé','Photos'],[
+    ['Électricité',c.elec.prm?'PRM '+c.elec.prm:'—',`${c.elec.index} kWh${c.elec.indexHC?'\nHeures creuses : '+c.elec.indexHC+' kWh':''}`,refs(c.elec.photos)],
+    c.eau.present?['Eau',c.eau.numero||'—',`${c.eau.index} m³`,refs(c.eau.photos)]:['Eau','Pas de compteur individuel','','']
+  ],[34,60,58,30]);
+  para(`Chauffage : ${e.chauffage||'—'}. Eau chaude : ${e.eauChaude||'—'}.`);
+  table(['Clés et accès','Nombre','Observations'],e.cles.filter(k=>k.nombre||k.obs).map(k=>[k.nom,String(k.nombre||''),k.obs||'']),[64,20,98]);
+  para('État : TB très bon · B bon · M moyen · MV mauvais · Absent : élément absent ou non vérifiable. Les numéros P1, P2… renvoient aux photos en fin de document.',7.8);
+  for(const pc of e.pieces){
+    const rows=pc.elements.map(el=>[el.nom,el.etat,el.obs||'',refs(el.photos)]);
+    if(pc.obs)rows.push({span:'Observations : '+pc.obs});
+    if(pc.mobilier)rows.push({span:'Mobilier : '+pc.mobilier});
+    if(pc.photos.length)rows.push({span:"Photos d'ensemble : "+refs(pc.photos)});
+    table([pc.nom,'État','Observations','Photos'],rows,[56,16,82,28]);
+  }
+  if(e.commentaireBailleur){heading('Commentaires du bailleur');para(e.commentaireBailleur,9);}
+  heading('Réserves du locataire');para(e.reservesLocataire||'Aucune réserve.',9);
+  if(!isS&&c.elec.prm){need(14);font(9,true);const t=wrap(`Électricité : pour ouvrir votre contrat auprès du fournisseur de votre choix, communiquez le numéro de point de livraison (PRM) ${c.elec.prm} et l'index relevé ci-dessus.`,CW-6);const h=t.length*3.9+4;doc.setDrawColor(20);doc.rect(M,y,CW,h);doc.text(t,M+3,y+4.6);y+=h+4;}
+  para(isS?"Établi contradictoirement et amiablement par les parties lors de la restitution des clés (article 3-2 de la loi n° 89-462 du 6 juillet 1989, décret n° 2016-382 du 30 mars 2016), il se compare à l'état des lieux d'entrée. Établi sous forme électronique et signé sur écran par chacune des parties, il est remis à chacune d'elles par voie dématérialisée au moment de sa signature. Les parties reconnaissent à ce document et aux signatures qu'il comporte la même force probante qu'un écrit signé sur papier (articles 1366 et 1367 du code civil)."
+    :"Établi contradictoirement et amiablement par les parties lors de la remise des clés (article 3-2 de la loi n° 89-462 du 6 juillet 1989, décret n° 2016-382 du 30 mars 2016), il est annexé au bail. Le locataire peut demander au bailleur de le compléter dans un délai de dix jours à compter de son établissement et, pour les éléments de chauffage, pendant le premier mois de la période de chauffe. Établi sous forme électronique et signé sur écran par chacune des parties, il est remis à chacune d'elles par voie dématérialisée au moment de sa signature. Les parties reconnaissent à ce document et aux signatures qu'il comporte la même force probante qu'un écrit signé sur papier (articles 1366 et 1367 du code civil).",7.8);
+  heading('Signatures');
+  if(e.signatures){
+    const bw=(CW-6)/2,bh=44;
+    for(let i=0;i<e.signatures.length;i++){
+      const s=e.signatures[i];const col=i%2;if(col===0)need(bh+3);const x=M+col*(bw+6);
+      doc.setDrawColor(150);doc.rect(x,y,bw,bh);font(8.6,true);doc.text(S(s.role+' – « lu et approuvé »'),x+2,y+4.5);font(8.2,false);doc.text(wrap(s.nom,bw-4).slice(0,2),x+2,y+8.5);
+      doc.text(S(`Signé le ${frDT(e.lockedAt)}`),x+2,y+bh-2);
+      try{const k=Math.min((bw-6)/(s.w||300),24/(s.h||120));doc.addImage(s.image,'PNG',x+3,y+13,(s.w||300)*k,(s.h||120)*k);}catch(_){}
+      if(col===1||i===e.signatures.length-1)y+=bh+3;
+    }
+    para(`Empreinte numérique du contenu (SHA-256), calculée à la signature : ${e.hash}. Toute modification ultérieure du contenu ou des photos change cette empreinte.`,7.4);
+  }else para('Document non signé (brouillon).',9,true);
+  const ids=allPhotoIds(e).filter(id=>PH.has(id));
+  if(ids.length){
+    newPage();font(12,true);doc.text('Photos',M,y+4);y+=8;
+    const gap=4,cols=3,cw=(CW-gap*(cols-1))/cols,ih=cw*0.8,ch=ih+8;let col=0;
+    for(const id of ids){const p=PH.get(id);const t=await thumb(p);if(col===0)need(ch);const x=M+col*(cw+gap);const k=Math.min(cw/t.w,ih/t.h);const w=t.w*k,h=t.h*k;
+      doc.addImage(t.data,'JPEG',x+(cw-w)/2,y+(ih-h)/2,w,h,undefined,'FAST');doc.setDrawColor(200);doc.rect(x,y,cw,ih);font(7.2,false);doc.text(wrap(`${p.num} – ${p.label}`,cw).slice(0,2),x,y+ih+3);
+      col++;if(col===cols){col=0;y+=ch+2;}}
+  }
+  const n=doc.getNumberOfPages();const tl=S(`État des lieux ${isS?'de sortie':"d'entrée"} – ${e.logement.nom} – ${fr(e.date)}`);
+  for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(110);doc.text(tl,M,H-10);doc.text(`Page ${i}/${n}`,W-M,H-10,{align:'right'});if(e.hash)doc.text(S('Empreinte : '+e.hash.slice(0,16)+'…'),M,H-6.5);}
+  return doc.output('blob');
+}
+function pdfName(e){return safeName(`EDL ${e.type==='sortie'?'sortie':'entree'} - ${e.logement.nom} - ${names(e)} - ${e.date}`)+'.pdf';}
+async function getPdf(e){let pdf=await dbGet('kv','pdf:'+e.id);if(!pdf){pdf=await buildPdf(e);await dbPut('kv',pdf,'pdf:'+e.id);if(!e.pdfHash){e.pdfHash=await sha256Hex(await pdf.arrayBuffer());await dbPut('edl',e);}}return pdf;}
+async function shareOrDownload(blob,name,text){
+  const f=new File([blob],name,{type:blob.type||'application/octet-stream'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name,text});return true;}catch(err){if(err.name==='AbortError')return false;}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return true;
+}
+
+/* ---------- verrouillage ---------- */
+function canon(e,photoHashes){const c=JSON.parse(JSON.stringify(e));delete c.hash;delete c.pdfHash;delete c.updatedAt;delete c.sigDraft;if(photoHashes)c.photoHashes=photoHashes;return c;}
+async function computePhotoHashes(e){const o={};for(const id of allPhotoIds(e)){const p=await dbGet('photos',id);o[id]=p?await sha256Hex(await p.blob.arrayBuffer()):'manquante';}return o;}
+
+/* ---------- sauvegarde ---------- */
+async function exportBackup(){
+  toast('Préparation de la sauvegarde…',5000);
+  const cfg=await getCfg();const edls=await dbAll('edl');const photos=await dbAll('photos');
+  const out={format:'edl-sauvegarde-v1',date:new Date().toISOString(),cfg,edls,photos:[],pdfs:{}};
+  for(const p of photos){const {blob,...rest}=p;out.photos.push({...rest,data:await blobToDataURL(blob)});}
+  for(const e of edls.filter(x=>x.statut==='signe')){const pdf=await dbGet('kv','pdf:'+e.id);if(pdf)out.pdfs[e.id]=await blobToDataURL(pdf);}
+  const blob=new Blob([JSON.stringify(out)],{type:'application/json'});
+  const ok=await shareOrDownload(blob,`Sauvegarde etats des lieux ${todayISO()} ${hhmm().replace(':','h')}.json`,'Sauvegarde des états des lieux');
+  if(ok){await dbPut('kv',Date.now(),'lastBackup');toast('Sauvegarde créée : range-la dans OneDrive',4000);}
+}
+async function importBackup(){
+  const f=await pickFile('.json,application/json');if(!f)return;
+  let d;try{d=JSON.parse(await f.text());}catch(_){toast('Fichier illisible');return;}
+  if(d.format!=='edl-sauvegarde-v1'){toast("Ce fichier n'est pas une sauvegarde de l'application",4000);return;}
+  if(!confirm(`Restaurer ${d.edls.length} état(s) des lieux et ${d.photos.length} photo(s) ? Les éléments déjà présents avec le même identifiant seront remplacés.`))return;
+  for(const p of d.photos){const {data,...rest}=p;await dbPut('photos',{...rest,blob:await dataURLToBlob(data)});}
+  for(const e of d.edls)await dbPut('edl',e);
+  for(const [id,data] of Object.entries(d.pdfs||{}))await dbPut('kv',await dataURLToBlob(data),'pdf:'+id);
+  const cfg=await getCfg();if(!cfg.logements.length&&d.cfg)await dbPut('kv',d.cfg,'cfg');
+  urlCache.clear();toast('Sauvegarde restaurée');go('home',{},true);
+}
+async function importCfg(){
+  const f=await pickFile('.json,application/json');if(!f)return;
+  let d;try{d=JSON.parse(await f.text());}catch(_){toast('Fichier illisible');return;}
+  if(d.format!=='edl-logements-v1'||!Array.isArray(d.logements)){toast("Ce fichier n'est pas un fichier de logements",4000);return;}
+  const old=await getCfg();
+  if(old.logements.length&&!confirm('Remplacer la liste actuelle des logements ? Les états des lieux déjà faits sont conservés.'))return;
+  d.logements.forEach(l=>{const o=old.logements.find(x=>x.id===l.id);if(o){['prm','chauffage','eauChaude'].forEach(k=>{if(!l[k]&&o[k])l[k]=o[k];});if(l.compteurEau==null&&o.compteurEau!=null)l.compteurEau=o.compteurEau;if(!l.prochainLocataire&&o.prochainLocataire)l.prochainLocataire=o.prochainLocataire;}});
+  await dbPut('kv',{bailleurs:d.bailleurs||[],logements:d.logements},'cfg');
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  toast(`${d.logements.length} logements chargés`);go('home',{},true);
+}
+
+/* ---------- actions ---------- */
+const A={};
+A.back=()=>history.back();
+A.settings=()=>go('settings');
+A.theme=a=>{const t=a.dataset.t;document.documentElement.dataset.theme=t;try{localStorage.setItem('edl-theme',t);}catch(_){}applyThemeColor();render(true);};
+function applyThemeColor(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--head').trim()||'#13202e';}
+A.go=a=>go(a.dataset.v,{id:cur.id});
+A.sec=a=>go(a.dataset.v,{id:cur.id,i:a.dataset.i},!!a.dataset.replace);
+A.openLogement=a=>go('logement',{id:a.dataset.id});
+A.openEdl=a=>go('edl',{id:a.dataset.id});
+A.newEdl=a=>newEdl(a.dataset.id,a.dataset.t);
+A.importCfg=importCfg;A.restore=importBackup;A.backupNow=exportBackup;
+A.persist=async()=>{const ok=navigator.storage&&navigator.storage.persist?await navigator.storage.persist():false;toast(ok?'Protection activée':"Le navigateur refuse pour l'instant : installe l'application sur l'écran d'accueil",4000);render(true);};
+A.newLogement=()=>{form=null;go('logEdit',{});};
+A.editLogement=a=>{form=null;go('logEdit',{id:a.dataset.id});};
+A.saveLogement=async()=>{
+  if(!form.nom.trim()||!form.adresse.trim()){toast("Indique au moins le nom et l'adresse");return;}
+  const cfg=await getCfg();const f={...form};const isNew=f._id==='new';delete f._id;
+  const pl=f.prochainLocataire;if(pl&&!pl.nom&&!pl.prenom&&!pl.email&&!pl.tel)delete f.prochainLocataire;
+  if(isNew){f.id=uid();cfg.logements.push(f);}else{const i=cfg.logements.findIndex(x=>x.id===f.id);cfg.logements[i]=f;}
+  await dbPut('kv',cfg,'cfg');form=null;toast('Logement enregistré');history.back();
+};
+A.setType=a=>{if(locked())return;cur.type=a.dataset.v;save();render(true);};
+A.addLoc=()=>{cur.locataires.push({prenom:'',nom:'',email:'',tel:''});save();render(true);};
+A.delLoc=a=>{if(!confirm('Retirer ce locataire ?'))return;cur.locataires.splice(Number(a.dataset.i),1);save();render(true);};
+A.eauPresent=a=>{cur.compteurs.eau.present=a.dataset.v==='1';save();render(true);};
+A.addCle=()=>{cur.cles.push({nom:'',nombre:'',obs:''});save();render(true);};
+A.delCle=a=>{cur.cles.splice(Number(a.dataset.i),1);save();render(true);};
+A.addPiece=a=>{const m=MODELES[a.dataset.k];let nom=m.nom;const same=cur.pieces.filter(p=>p.nom===nom||p.nom.startsWith(nom+' ')).length;if(same)nom=`${nom} ${same+1}`;
+  cur.pieces.push({id:uid(),nom,modele:a.dataset.k,obs:'',mobilier:'',photos:[],elements:m.el.map(n=>({id:uid(),nom:n,etat:'',obs:'',photos:[]}))});save();toast(nom+' ajoutée');render(true);};
+A.delPiece=async a=>{const i=Number(a.dataset.pi);const pc=cur.pieces[i];if(!confirm(`Supprimer « ${pc.nom} » et ses photos ?`))return;
+  const ids=[...pc.photos];pc.elements.forEach(el=>ids.push(...el.photos));for(const id of ids)await dbDel('photos',id);cur.pieces.splice(i,1);await saveNow();history.back();};
+A.etat=a=>{if(locked())return;const el=cur.pieces[a.dataset.pi].elements[a.dataset.ei];el.etat=el.etat===a.dataset.v?'':a.dataset.v;
+  a.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===el.etat));a.closest('.el').classList.toggle('done',!!el.etat);save();
+  const pc=cur.pieces[a.dataset.pi];const cnt=document.getElementById('cnt');if(cnt)cnt.textContent=`${pc.elements.filter(x=>x.etat).length}/${pc.elements.length} renseignés`;};
+A.restBon=a=>{const pc=cur.pieces[a.dataset.pi];const n=pc.elements.filter(e=>!e.etat).length;if(!n){toast('Tous les éléments ont déjà un état');return;}
+  pc.elements.forEach(e=>{if(!e.etat)e.etat='B';});save();render(true);toast(`${n} élément${n>1?'s':''} passé${n>1?'s':''} en B (bon)`);};
+A.addEl=a=>{const inp=document.getElementById('newEl');const n=inp.value.trim();if(!n){inp.focus();return;}cur.pieces[a.dataset.pi].elements.push({id:uid(),nom:n,etat:'',obs:'',photos:[]});save();render(true);};
+A.delEl=async a=>{const pc=cur.pieces[a.dataset.pi];const el=pc.elements[a.dataset.ei];if(!confirm(`Supprimer « ${el.nom} »${el.photos.length?' et ses photos':''} ?`))return;
+  for(const id of el.photos)await dbDel('photos',id);pc.elements.splice(Number(a.dataset.ei),1);save();render(true);};
+A.mic=a=>{const ta=a.parentElement.querySelector('textarea,input');if(ta&&!ta.disabled)dictate(ta,a);};
+A.goProb=a=>{const k=a.dataset.k;if(k.startsWith('piece:'))go('sec_piece',{id:cur.id,i:k.slice(6)});else if(k==='edl')go('edl',{id:cur.id});else go('sec_'+k,{id:cur.id});};
+A.delEdl=async()=>{if(!confirm('Supprimer définitivement ce brouillon et ses photos ?'))return;for(const id of allPhotoIds(cur))await dbDel('photos',id);await dbDel('edl',cur.id);cur=null;toast('Brouillon supprimé');go('home',{},true);};
+A.viewPh=async a=>{const v=document.getElementById('viewer');v.querySelector('img').src=await photoURL(a.dataset.id);const p=await dbGet('photos',a.dataset.id);v.querySelector('.cap').textContent=p?`${p.num} · ${p.label}`:'';v.dataset.id=a.dataset.id;v.dataset.path=a.dataset.path;v.querySelector('[data-act=delPh]').hidden=locked();v.style.display='flex';};
+A.closeViewer=()=>{document.getElementById('viewer').style.display='none';};
+A.delPh=async()=>{const v=document.getElementById('viewer');if(locked()||!confirm('Supprimer cette photo ?'))return;const arr=getPath(cur,v.dataset.path);const i=arr.indexOf(v.dataset.id);if(i>=0)arr.splice(i,1);await dbDel('photos',v.dataset.id);await saveNow();A.closeViewer();render(true);};
+A.clearSig=a=>{const k=a.dataset.k;delete cur.sigDraft[k];const c=document.querySelector(`canvas.sig[data-k="${k}"]`);c.getContext('2d').clearRect(0,0,c.width,c.height);save();};
+A.lock=async()=>{
+  if(!document.getElementById('accord').checked){toast("Coche d'abord la case d'accord des parties",3500);return;}
+  const miss=SIGNERS.filter(s=>!cur.sigDraft[s.k]);if(miss.length){toast('Signature manquante : '+miss.map(s=>s.nom).join(', '),4000);return;}
+  if(!(cur.lieu||'').trim()){toast('Indique le lieu (« Fait à »)');return;}
+  if(!confirm("Après verrouillage, l'état des lieux ne pourra plus être modifié. Signer et verrouiller ?"))return;
+  toast('Verrouillage et création du PDF…',8000);
+  const now=new Date();cur.heureFin=hhmm(now);cur.accordElectronique=true;
+  cur.signatures=SIGNERS.map(s=>({role:s.role,nom:s.nom,image:cur.sigDraft[s.k].img,w:cur.sigDraft[s.k].w,h:cur.sigDraft[s.k].h}));
+  delete cur.sigDraft;cur.statut='signe';cur.lockedAt=now.toISOString();
+  cur.photoHashes=await computePhotoHashes(cur);cur.hash=await sha256Hex(new TextEncoder().encode(stable(canon(cur))));
+  await saveNow();
+  try{const pdf=await buildPdf(cur);await dbPut('kv',pdf,'pdf:'+cur.id);cur.pdfHash=await sha256Hex(await pdf.arrayBuffer());await saveNow();}
+  catch(err){toast('PDF non créé : '+err.message+'. Réessaie avec le bouton Envoyer.',6000);}
+  await updateLogementFromEdl(cur);go('edl',{id:cur.id},true);
+};
+A.sharePdf=async()=>{try{const pdf=await getPdf(cur);await shareOrDownload(pdf,pdfName(cur),`État des lieux ${cur.type==='sortie'?'de sortie':"d'entrée"} – ${cur.logement.nom} – signé le ${frDT(cur.lockedAt)}.\nEmpreinte du PDF (SHA-256) : ${cur.pdfHash||''}`);}catch(err){toast('PDF impossible : '+err.message,5000);}};
+A.dlPdf=async()=>{try{const pdf=await getPdf(cur);const a=document.createElement('a');a.href=URL.createObjectURL(pdf);a.download=pdfName(cur);document.body.appendChild(a);a.click();a.remove();}catch(err){toast('PDF impossible : '+err.message,5000);}};
+A.verify=async()=>{const ph=await computePhotoHashes(cur);const h=await sha256Hex(new TextEncoder().encode(stable(canon(cur,ph))));toast(h===cur.hash?'Contenu intact : empreinte identique à celle de la signature.':'Attention : le contenu ne correspond plus à l\'empreinte de la signature.',5000);};
+
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const f=A[a.dataset.act];if(f){e.preventDefault();Promise.resolve(f(a,e)).catch(err=>{console.error(err);toast('Erreur : '+err.message,5000);});}});
+function grow(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px';}
+document.addEventListener('input',e=>{const t=e.target;if(t.tagName==='TEXTAREA')grow(t);const p=t.dataset.bind;if(!p)return;const v=t.type==='checkbox'?t.checked:t.value;
+  if(t.dataset.scope==='form'){if(form)setPath(form,p,v);return;}if(locked())return;setPath(cur,p,v);save();});
+document.addEventListener('change',async e=>{
+  const inp=e.target;if(!inp.matches('input[data-photo]'))return;if(locked())return;
+  const box=inp.closest('.photos');const path=box.dataset.path,label=box.dataset.label;const files=[...inp.files];inp.value='';if(!files.length)return;
+  toast('Photo en cours…',1500);
+  for(const f of files){try{const id=await processPhoto(f,label);getPath(cur,path).push(id);}catch(err){toast('Photo non enregistrée : '+err.message,4000);}}
+  await saveNow();const tmp=document.createElement('div');tmp.innerHTML=photoBlock(path,label);box.replaceWith(tmp.firstElementChild);hydrate();
+});
+
+/* ---------- démarrage ---------- */
+(async()=>{
+  try{DB=await openDB();}catch(err){$v().innerHTML=`<div class="card">Stockage indisponible sur ce navigateur : ${esc(err.message)}</div>`;return;}
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+  applyThemeColor();history.replaceState(route,'');render();
+})();
+</script>
+</body>
+</html>
