@@ -1,6 +1,6 @@
 // Mode hors ligne : l'application et le module PDF sont gardés en cache.
 // Changer VERSION à chaque mise à jour du code pour forcer le rafraîchissement.
-const VERSION = 'edl-1.1.0';
+const VERSION = 'edl-1.2.0';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'

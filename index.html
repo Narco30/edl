@@ -13,13 +13,14 @@
 <style>
 :root{font-size:17.5px}:root[data-size=s]{font-size:16px}:root[data-size=l]{font-size:19.5px}
 /* Thème sombre par défaut ; clair via Réglages (pratique en plein soleil) */
-:root{--bg:#0f1620;--card:#18222e;--field:#1f2b38;--soft:#223041;--line:#304052;--txt:#e8edf3;--mut:#9aa8b8;--pri:#3d7bd9;--head:#13202e;--ok:#3aa76d;--bad:#e0574f;--okbg:#1d3a2b;--oktx:#8fd6ae;--wbg:#3d3214;--wtx:#f0cf75;--r:12px;color-scheme:dark}
-:root[data-theme=light]{--bg:#f3f5f8;--card:#fff;--field:#fff;--soft:#f1f4f8;--line:#d9dee5;--txt:#1b2430;--mut:#5f6b7a;--pri:#1f4e8c;--head:#1f4e8c;--ok:#2e8b57;--bad:#c0392b;--okbg:#dff1e6;--oktx:#1f6b40;--wbg:#fdf0cf;--wtx:#7a5600;color-scheme:light}
-@media (prefers-color-scheme:light){:root[data-theme=auto]{--bg:#f3f5f8;--card:#fff;--field:#fff;--soft:#f1f4f8;--line:#d9dee5;--txt:#1b2430;--mut:#5f6b7a;--pri:#1f4e8c;--head:#1f4e8c;--ok:#2e8b57;--bad:#c0392b;--okbg:#dff1e6;--oktx:#1f6b40;--wbg:#fdf0cf;--wtx:#7a5600;color-scheme:light}}
+:root{--bg:#0f1620;--card:#18222e;--field:#1f2b38;--soft:#223041;--line:#304052;--txt:#e8edf3;--mut:#9aa8b8;--pri:#3d7bd9;--head:#13202e;--ok:#3aa76d;--bad:#e0574f;--okbg:#1d3a2b;--oktx:#8fd6ae;--wbg:#3d3214;--wtx:#f0cf75;--r:12px;--tab1:#233347;--tab2:#141e2b;--tabline:#4d6a90;--shine:rgba(255,255,255,.08);--sep:rgba(0,0,0,.5);--edge:#070c13;--shadow:rgba(0,0,0,.5);color-scheme:dark}
+:root[data-theme=light]{--bg:#f3f5f8;--card:#fff;--field:#fff;--soft:#f1f4f8;--line:#d9dee5;--txt:#1b2430;--mut:#5f6b7a;--pri:#1f4e8c;--head:#1f4e8c;--ok:#2e8b57;--bad:#c0392b;--okbg:#dff1e6;--oktx:#1f6b40;--wbg:#fdf0cf;--wtx:#7a5600;--tab1:#ffffff;--tab2:#eef3f9;--tabline:#b9c8da;--shine:rgba(255,255,255,.7);--sep:#d5dde7;--edge:#b3c0d0;--shadow:rgba(30,50,80,.2);color-scheme:light}
+@media (prefers-color-scheme:light){:root[data-theme=auto]{--bg:#f3f5f8;--card:#fff;--field:#fff;--soft:#f1f4f8;--line:#d9dee5;--txt:#1b2430;--mut:#5f6b7a;--pri:#1f4e8c;--head:#1f4e8c;--ok:#2e8b57;--bad:#c0392b;--okbg:#dff1e6;--oktx:#1f6b40;--wbg:#fdf0cf;--wtx:#7a5600;--tab1:#ffffff;--tab2:#eef3f9;--tabline:#b9c8da;--shine:rgba(255,255,255,.7);--sep:#d5dde7;--edge:#b3c0d0;--shadow:rgba(30,50,80,.2);color-scheme:light}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:1rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--head);color:#fff}
-header h1{flex:1;font-size:1.0625rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header h1{flex:1;min-width:0;font-size:1.3rem;margin:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 4px rgba(0,0,0,.4)}
+header button[hidden]{display:block;visibility:hidden}
 header button{background:rgba(255,255,255,.16);border:0;color:#fff;font-size:1.25rem;border-radius:10px;min-width:42px;height:40px}
 main{max-width:680px;margin:0 auto;padding:12px 12px calc(60px + env(safe-area-inset-bottom))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
@@ -72,8 +73,30 @@ details{margin-top:12px}summary{color:var(--mut);font-size:0.875rem;font-weight:
 .addph{display:flex;align-items:center;justify-content:center;width:60px;height:60px;border:1.5px dashed var(--mut);border-radius:8px;font-size:1.375rem;margin:0;color:var(--mut);background:var(--field)}
 .addph input{display:none}
 .ref{font-size:0.8125rem;color:var(--mut);background:var(--soft);border-radius:8px;padding:5px 8px;margin:4px 0}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:var(--field);font:inherit;font-size:0.875rem;color:var(--txt)}
+/* Écran principal d'un état des lieux : deux tableaux en relief */
+.tabs2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch;margin-bottom:6px}
+.tab{background:linear-gradient(165deg,var(--tab1),var(--tab2));border:1px solid var(--tabline);border-radius:16px;overflow:hidden;box-shadow:inset 0 1px 0 var(--shine),0 6px 0 var(--edge),0 14px 24px var(--shadow)}
+.tab.solo{margin-bottom:22px}
+.tab h3{margin:0;padding:13px 10px;background:linear-gradient(#41689a,#27436a);font-size:0.9375rem;text-transform:uppercase;letter-spacing:.08em;color:#fff;text-align:center;text-shadow:0 2px 3px rgba(0,0,0,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.25)}
+.tl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:72px;padding:10px 12px;background:transparent;border:0;border-top:1px solid var(--sep);box-shadow:inset 0 1px 0 var(--shine);font:inherit;font-size:1.375rem;font-weight:700;line-height:1.25;color:var(--txt);text-align:left}
+.tl:active{background:rgba(0,0,0,.15);box-shadow:inset 0 3px 8px var(--shadow)}
+.tab h3+.tl,.tab.solo .tl{border-top:0}
+.tl small{display:block;font-size:0.875rem;font-weight:400;color:var(--mut);overflow-wrap:anywhere}
+.tl .badge{font-size:0.8125rem;box-shadow:inset 0 1px 0 var(--shine),0 2px 4px var(--shadow)}
+.tl.pc{grid-template-columns:minmax(0,1fr) 54px;padding-right:32px}
+.tl.pc .badge{text-align:center;padding-left:0;padding-right:0}
+.tbas{display:flex;border-top:1px solid var(--sep);box-shadow:inset 0 1px 0 var(--shine)}
+.tbas .tl{flex:1;min-width:0;border-top:0;box-shadow:none;padding-right:8px}
+.plusbtn{flex:none;align-self:center;width:50px;height:50px;margin-left:10px;border:0;border-radius:50%;background:linear-gradient(#5b97ee,#2c62bb);color:#fff;font-size:1.875rem;line-height:1;padding:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 #173a73,0 8px 12px var(--shadow)}
+.plusbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #173a73}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chips[hidden]{display:none}
+.chip{padding:11px 15px;border-radius:22px;border:1px solid var(--tabline);background:linear-gradient(165deg,var(--tab1),var(--tab2));font:inherit;color:var(--txt);box-shadow:0 3px 0 var(--edge)}
+.btn.relief{margin-top:24px;padding:16px;border:0;font-size:1.125rem;background:linear-gradient(#5390ea,#2e66bf);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 #173a73,0 12px 20px var(--shadow)}
+.btn.relief:active{transform:translateY(4px);box-shadow:0 1px 0 #173a73}
+.btn.relief~.btn.danger{margin-top:22px}
+/* Écran plié ou étroit : les deux tableaux l'un sous l'autre */
+@media (max-width:520px){.tabs2{grid-template-columns:minmax(0,1fr)}}
 canvas.sig{width:100%;height:170px;border:1px solid var(--line);border-radius:10px;background:#fff;touch-action:none;display:block;margin-top:6px}
 .prob{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 table.sum{width:100%;border-collapse:collapse;font-size:0.875rem;margin-top:6px}
@@ -109,23 +132,24 @@ table.sum td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 'use strict';
-const APPV='1.1.0';
+const APPV='1.2.0';
 const CHAUFFAGE='Électrique, individuel',EAU_CHAUDE='Ballon électrique, individuel';
 const ICON_MIC='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg>';
 const micBtn=()=>`<button class="mic" data-act="mic" aria-label="Dicter">${ICON_MIC}</button>`;
 /* Listes épurées, y compris celles chargées depuis le fichier des logements */
-function epure(els){const hasPl=els.includes('Plinthes');return els.filter(n=>n!=='Plinthes'&&n!=='Chauffage').map(n=>hasPl&&n==='Sol'?'Sol et plinthes':n==='Sèche-serviettes ou chauffage'?'Sèche-serviettes':n);}
+function epure(els){const hasPl=els.includes('Plinthes');return els.filter(n=>n!=='Plinthes'&&n!=='Chauffage').map(n=>hasPl&&n==='Sol'?'Sol et plinthes':renomme(n));}
+function renomme(n){return n==='Sèche-serviettes ou chauffage'?'Sèche-serviettes':n==='Évier, robinetterie, évacuation'?'Évier, robinetterie':n;}
 const ETATS=['TB','B','M','MV','Absent'];
 const CLES=["Porte du logement","Porte d'immeuble","Boîte aux lettres","Badge / bip","Autre"];
 const MODELES={
   entree:{nom:'Entrée',el:["Porte d'entrée, serrure, poignée",'Sol et plinthes','Murs','Plafond','Éclairage','Interrupteurs et prises','Interphone','Détecteur de fumée','Tableau électrique','Placard']},
   sejour:{nom:'Séjour',el:['Porte','Sol et plinthes','Murs','Plafond','Fenêtre(s) et vitrage','Volet(s)','Éclairage','Interrupteurs et prises']},
   chambre:{nom:'Chambre',el:['Porte','Sol et plinthes','Murs','Plafond','Fenêtre(s) et vitrage','Volet(s)','Éclairage','Interrupteurs et prises','Placard']},
-  cuisine:{nom:'Cuisine',el:['Porte','Sol et plinthes','Murs','Plafond','Fenêtre(s) et vitrage','Volet(s)','Éclairage','Interrupteurs et prises','Meubles hauts','Meubles bas, portes et tiroirs','Plan de travail et crédence','Évier, robinetterie, évacuation','Plaque de cuisson','Hotte']},
+  cuisine:{nom:'Cuisine',el:['Porte','Sol et plinthes','Murs','Plafond','Fenêtre(s) et vitrage','Volet(s)','Éclairage','Interrupteurs et prises','Meubles hauts','Meubles bas, portes et tiroirs','Plan de travail et crédence','Évier, robinetterie','Plaque de cuisson','Hotte']},
   sde:{nom:"Salle d'eau",el:['Porte','Sol','Murs, faïence et joints','Plafond','Fenêtre','Douche ou baignoire, parois','Robinetterie de douche','Lavabo ou meuble vasque, robinet','Miroir','Sèche-serviettes','Éclairage, prises, interrupteurs','Aération / VMC','Chauffe-eau']},
   wc:{nom:'WC',el:['Porte','Sol','Murs','Plafond',"Cuvette, abattant, chasse d'eau",'Éclairage','Aération / VMC']},
   piece_principale:{nom:'Pièce principale',el:["Porte d'entrée, serrure, poignée",'Sol et plinthes','Murs','Plafond','Fenêtre(s) et vitrage','Volet(s)','Éclairage','Interrupteurs et prises','Tableau électrique','Détecteur de fumée']},
-  coin_cuisine:{nom:'Coin cuisine',el:['Meubles hauts','Meubles bas, portes et tiroirs','Plan de travail et crédence','Évier, robinetterie, évacuation','Plaque de cuisson','Hotte']},
+  coin_cuisine:{nom:'Coin cuisine',el:['Meubles hauts','Meubles bas, portes et tiroirs','Plan de travail et crédence','Évier, robinetterie','Plaque de cuisson','Hotte']},
   sde_wc:{nom:"Salle d'eau avec WC",el:['Porte','Sol','Murs, faïence et joints','Plafond','Douche ou baignoire, parois','Robinetterie de douche','Lavabo ou meuble vasque, robinet','Miroir',"WC : cuvette, abattant, chasse d'eau",'Sèche-serviettes','Éclairage, prises, interrupteurs','Aération / VMC','Chauffe-eau']},
   exterieur:{nom:'Extérieur / terrasse',el:['Sol','Garde-corps','Éclairage','Prise extérieure']},
   autre:{nom:'Autre pièce',el:['Porte','Sol','Murs','Plafond','Éclairage']}
@@ -172,7 +196,10 @@ const locked=()=>!cur||cur.statut==='signe';
 function save(){if(locked())return;cur.updatedAt=Date.now();clearTimeout(saveT);markSave('Enregistrement…');saveT=setTimeout(saveNow,300);}
 async function saveNow(){clearTimeout(saveT);saveT=null;if(!cur)return;try{await dbPut('edl',cur);markSave('Enregistré ✓');}catch(e){toast('Enregistrement impossible : '+(e&&e.name==='QuotaExceededError'?'mémoire du téléphone pleine':(e&&e.message)),6000);}}
 function markSave(t){const s=document.getElementById('savest');if(s)s.textContent=t;}
-async function loadEdl(id){if(cur&&cur.id===id)return cur;if(saveT)await saveNow();cur=await dbGet('edl',id)||null;return cur;}
+async function loadEdl(id){if(cur&&cur.id===id)return cur;if(saveT)await saveNow();cur=await dbGet('edl',id)||null;
+  /* brouillons seulement : un document signé n'est jamais modifié */
+  if(cur&&cur.statut!=='signe')cur.pieces.forEach(p=>p.elements.forEach(x=>{x.nom=renomme(x.nom);}));
+  return cur;}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)saveNow();});
 
 /* ---------- photos ---------- */
@@ -337,14 +364,16 @@ VIEWS.edl=async p=>{
   if(e.statut==='signe')return viewLocked(e);
   const pr=problems(e);const has=k=>pr.some(x=>x[0]===k);
   const badge=k=>has(k)?'<span class="badge warn">À compléter</span>':'<span class="badge ok">OK</span>';
-  const row=(act,v,title,sub,b,i)=>`<button class="row" data-act="${act}" data-v="${v}"${i!=null?` data-i="${i}"`:''}><span class="m"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${b}<span>›</span></button>`;
+  const row=(v,title,sub,b,i)=>`<button class="tl${i!=null?' pc':''}" data-act="sec" data-v="${v}"${i!=null?` data-i="${i}"`:''}><span>${esc(title)}${sub?`<small>${esc(sub)}</small>`:''}</span>${b}</button>`;
   $v().innerHTML=`<div class="save" id="savest"></div>
-  <h2>Avant la visite</h2>${row('sec','sec_infos','Informations et locataire(s)',names(e)||'Locataire à saisir',badge('infos'))}
-  <h2>Pendant la visite</h2>${row('sec','sec_compteurs','Compteurs',e.compteurs.elec.index?`Électricité : ${e.compteurs.elec.index} kWh`:'',badge('compteurs'))}${row('sec','sec_cles','Clés et accès','',badge('cles'))}
-  ${e.pieces.map((pc,i)=>{const d=pc.elements.filter(x=>x.etat).length,t=pc.elements.length;return row('sec','sec_piece',pc.nom,'',`<span class="badge ${d===t?'ok':'warn'}">${d}/${t}</span>`,i);}).join('')}
-  <div class="card"><label>Ajouter une pièce</label><div class="chips">${QUICK.map(k=>`<button class="chip" data-act="addPiece" data-k="${k}">+ ${esc(MODELES[k].nom)}</button>`).join('')}</div></div>
-  ${row('sec','sec_comment','Commentaires du bailleur',e.commentaireBailleur?'Rempli':'Facultatif','')}
-  <button class="btn primary" data-act="go" data-v="check">Vérifier avant la signature</button>
+  <div class="tab solo">${row('sec_infos','Informations et locataire(s)',names(e)||'Locataire à saisir',badge('infos'))}</div>
+  <div class="tabs2">
+  <div class="tab"><h3>Pièces</h3>${e.pieces.map((pc,i)=>{const d=pc.elements.filter(x=>x.etat).length,t=pc.elements.length;return row('sec_piece',pc.nom,'',`<span class="badge ${d===t?'ok':'warn'}">${d}/${t}</span>`,i);}).join('')}</div>
+  <div class="tab"><h3>Relevés et clés</h3>${row('sec_compteurs','Compteurs',e.compteurs.elec.index?`Électricité : ${e.compteurs.elec.index} kWh`:'',badge('compteurs'))}${row('sec_cles','Clés et accès','',badge('cles'))}
+  <div class="tbas"><button class="plusbtn" data-act="togglePieces" aria-label="Ajouter une pièce" aria-expanded="false">+</button>${row('sec_comment','Commentaire','',e.commentaireBailleur?'<span class="badge ok">✓</span>':'')}</div></div>
+  </div>
+  <div class="chips" id="pieceList" hidden>${QUICK.map(k=>`<button class="chip" data-act="addPiece" data-k="${k}">+ ${esc(MODELES[k].nom)}</button>`).join('')}</div>
+  <button class="btn primary relief" data-act="go" data-v="check">Vérifier avant la signature</button>
   <button class="btn danger" data-act="delEdl">Supprimer ce brouillon</button>`;
 };
 VIEWS.sec_infos=async p=>{
@@ -632,6 +661,7 @@ A.delLoc=a=>{if(!confirm('Retirer ce locataire ?'))return;cur.locataires.splice(
 A.eauPresent=a=>{cur.compteurs.eau.present=a.dataset.v==='1';save();render(true);};
 A.addCle=()=>{cur.cles.push({nom:'',nombre:'',obs:''});save();render(true);};
 A.delCle=a=>{cur.cles.splice(Number(a.dataset.i),1);save();render(true);};
+A.togglePieces=a=>{const l=document.getElementById('pieceList');l.hidden=!l.hidden;a.textContent=l.hidden?'+':'✕';a.setAttribute('aria-expanded',!l.hidden);if(!l.hidden)l.scrollIntoView({block:'nearest',behavior:'smooth'});};
 A.addPiece=a=>{const m=MODELES[a.dataset.k];let nom=m.nom;const same=cur.pieces.filter(p=>p.nom===nom||p.nom.startsWith(nom+' ')).length;if(same)nom=`${nom} ${same+1}`;
   cur.pieces.push({id:uid(),nom,modele:a.dataset.k,obs:'',mobilier:'',photos:[],elements:m.el.map(n=>({id:uid(),nom:n,etat:'',obs:'',photos:[]}))});save();toast(nom+' ajoutée');render(true);};
 A.delPiece=async a=>{const i=Number(a.dataset.pi);const pc=cur.pieces[i];if(!confirm(`Supprimer « ${pc.nom} » et ses photos ?`))return;
